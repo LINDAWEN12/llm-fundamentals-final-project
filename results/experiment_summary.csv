@@ -1,0 +1,10 @@
+run_id,p,seed,train_fraction,weight_decay,label_mode,epochs,final_train_acc,final_test_acc,final_test_loss,min_test_loss,grok_epoch,elapsed_sec
+modadd_p113_df20_seed0,113,0,0.2,1.0,clean,40000,1.0,0.0135,32.0927,4.7435,,417.9
+modadd_p113_df50_seed0,113,0,0.5,1.0,clean,40000,1.0,1.0,0.0001,0.0,800,611.1
+modadd_p113_seed0,113,0,0.3,1.0,clean,40000,1.0,1.0,0.0001,0.0,3900,419.2
+modadd_p113_seed1,113,1,0.3,1.0,clean,40000,1.0,1.0,0.0002,0.0,3100,410.1
+modadd_p113_seed2,113,2,0.3,1.0,clean,40000,1.0,1.0,0.0036,0.0,8300,422.0
+modadd_p113_shuffled_seed0,113,0,0.3,1.0,shuffled,40000,1.0,0.0088,33.0556,4.7434,,411.6
+modadd_p113_wd0p1_seed0,113,0,0.3,0.1,clean,40000,1.0,0.9737,0.1656,0.1656,37800,394.5
+modadd_p113_wd5_seed0,113,0,0.3,5.0,clean,40000,1.0,1.0,0.0514,0.0196,700,453.6
+modadd_p53_wd5_seed0,53,0,0.3,5.0,clean,40000,1.0,1.0,0.0001,0.0,1400,101.6

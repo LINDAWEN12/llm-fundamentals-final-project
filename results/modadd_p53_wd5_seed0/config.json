@@ -1,0 +1,22 @@
+{
+  "p": 53,
+  "d_model": 128,
+  "n_heads": 4,
+  "d_mlp": 512,
+  "seq_len": 3,
+  "attention_scale": true,
+  "train_fraction": 0.3,
+  "label_mode": "clean",
+  "epochs": 40000,
+  "lr": 0.001,
+  "weight_decay": 5.0,
+  "metric_every": 100,
+  "checkpoint_every": 1000,
+  "seed": 0,
+  "device": "cuda",
+  "description": "Downgrade configuration: P=53 needs weight_decay=5 (Nanda et al. Appendix C.2.2)",
+  "run_id": "modadd_p53_wd5_seed0",
+  "n_train": 842,
+  "n_test": 1967,
+  "n_params": 210688
+}

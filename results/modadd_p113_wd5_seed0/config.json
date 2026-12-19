@@ -1,0 +1,22 @@
+{
+  "p": 113,
+  "d_model": 128,
+  "n_heads": 4,
+  "d_mlp": 512,
+  "seq_len": 3,
+  "attention_scale": true,
+  "train_fraction": 0.3,
+  "label_mode": "clean",
+  "epochs": 40000,
+  "lr": 0.001,
+  "weight_decay": 5.0,
+  "metric_every": 100,
+  "checkpoint_every": 1000,
+  "seed": 0,
+  "device": "cuda",
+  "description": "Nanda et al. (2023) main configuration: P=113, 30% train data, AdamW lr=1e-3, wd=1, 40k epochs",
+  "run_id": "modadd_p113_wd5_seed0",
+  "n_train": 3830,
+  "n_test": 8939,
+  "n_params": 226048
+}
