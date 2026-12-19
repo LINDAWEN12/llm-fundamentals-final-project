@@ -10,11 +10,11 @@
 
 | 姓名 | 学号 | 负责模块 |
 | --- | --- | --- |
-| 待填写 | 待填写 | 训练/实验管线、checkpoint、因素实验、集成（A） |
+| 段涵博 | 241250094 | 训练/实验管线、checkpoint、因素实验、集成（A） |
 | 待填写 | 待填写 | Fourier/progress measures、电路定位、可视化（B） |
 | 待填写 | 待填写 | 消融/patching、因果验证、LLM 迁移（C） |
 
-> 详细任务、交付物与 gate 见 [三人分工与任务清单](docs/三人分工与任务清单.md)；工程、文档与复现由三人共同承担，A 负责最终集成。姓名与学号在组内确认后填写。
+> 详细任务、交付物与 gate 见 [三人分工与任务清单](docs/三人分工与任务清单.md)；工程、文档与复现由三人共同承担，A 负责最终集成。A 的姓名与学号已填写，B/C 待组内确认后补充。
 
 ## 项目简介
 
@@ -152,7 +152,7 @@ A 的模型/checkpoint/split 接口与给 B/C 的交接说明见 [A 的实现与
 
 **要点**：weight decay 越大 Grokking 越早（wd=5 → 约 700 epoch），wd=0.1 大幅推迟且 40k 内未完全泛化；数据比例 50% 加速（约 800 epoch），20% 在 40k 内未泛化（负结果）；打乱标签模型只能记忆训练集（test acc ≈ 随机）；P=53 需配 `wd=5` 才 Grokking（约 1400 epoch）。
 
-**已知问题与限制**：Grokking 发生步数（约 3.1k–8.3k）早于论文图示的约 10k 且 seed 方差较大；因素实验固定 seed 0（单点估计）；`df20` 为 40k 内未泛化的负结果、`wd=0.1` 未完全收敛；B 的 `key_frequencies.json` 与 `analysis/fourier.py` 尚未提供，因此 C 的 Fourier 因果行暂时跳过；checkpoint 不保存 optimizer 状态（不支持续训）；组员姓名/学号仍为占位。详见 [docs/A_实现与运行.md](docs/A_实现与运行.md) 第 9 节。
+**已知问题与限制**：Grokking 发生步数（约 3.1k–8.3k）早于论文图示的约 10k 且 seed 方差较大；因素实验固定 seed 0（单点估计）；`df20` 为 40k 内未泛化的负结果、`wd=0.1` 未完全收敛；B 的 `key_frequencies.json` 与 `analysis/fourier.py` 尚未提供，因此 C 的 Fourier 因果行暂时跳过；checkpoint 不保存 optimizer 状态（不支持续训）；A 的姓名/学号已填写，B/C 姓名/学号仍为占位。详见 [docs/A_实现与运行.md](docs/A_实现与运行.md) 第 9 节。
 
 ## 当前结果：LLM induction 迁移（初步）
 
