@@ -1,4 +1,4 @@
-"""A tiny contract-conformant model used only by tests.
+﻿"""A tiny contract-conformant model used only by tests.
 
 This is deliberately kept under tests/ and is **not** a substitute for A's
 `src/model.py`.  It exists so C's intervention and causal scripts can be tested
@@ -55,7 +55,7 @@ class ModAddTransformer(nn.Module):
         )
 
     @staticmethod
-    def _apply(
+    def _apply_intervention(
         interventions: Mapping[str, Callable[[torch.Tensor], torch.Tensor]] | None,
         name: str,
         tensor: torch.Tensor,
@@ -79,9 +79,9 @@ class ModAddTransformer(nn.Module):
 
         pos = torch.arange(t, device=x.device)
         h = self.tok_emb(x) + self.pos_emb(pos)
-        h = self._apply(interventions, "h0", h)
+        h = self._apply_intervention(interventions, "h0", h)
 
-        qkv = self._apply(interventions, "qkv", self.qkv(h))
+        qkv = self._apply_intervention(interventions, "qkv", self.qkv(h))
         qkv = qkv.reshape(b, t, 3, self.config.n_heads, self.head_dim)
         q, k, v = qkv.unbind(dim=2)
         q, k, v = q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2)
@@ -91,21 +91,21 @@ class ModAddTransformer(nn.Module):
             scores = scores / math.sqrt(self.head_dim)
         scores = scores.masked_fill(self.causal_mask[:t, :t], float("-inf"))
         attn = F.softmax(scores, dim=-1)
-        attn = self._apply(interventions, "attn_weights", attn)
+        attn = self._apply_intervention(interventions, "attn_weights", attn)
 
         head_outputs = (attn @ v).transpose(1, 2)  # (B, T, H, D_head)
-        head_outputs = self._apply(interventions, "head_outputs", head_outputs)
+        head_outputs = self._apply_intervention(interventions, "head_outputs", head_outputs)
         z = head_outputs.reshape(b, t, self.config.d_model)
 
-        attn_out = self._apply(interventions, "attn_out", self.attn_out(z))
-        h_attn = self._apply(interventions, "h_attn", h + attn_out)
+        attn_out = self._apply_intervention(interventions, "attn_out", self.attn_out(z))
+        h_attn = self._apply_intervention(interventions, "h_attn", h + attn_out)
 
-        mlp_pre = self._apply(interventions, "mlp_pre", self.mlp_in(h_attn))
-        mlp_act = self._apply(interventions, "mlp_act", F.relu(mlp_pre))
-        mlp_out = self._apply(interventions, "mlp_out", self.mlp_out(mlp_act))
-        h_final = self._apply(interventions, "h_final", h_attn + mlp_out)
+        mlp_pre = self._apply_intervention(interventions, "mlp_pre", self.mlp_in(h_attn))
+        mlp_act = self._apply_intervention(interventions, "mlp_act", F.relu(mlp_pre))
+        mlp_out = self._apply_intervention(interventions, "mlp_out", self.mlp_out(mlp_act))
+        h_final = self._apply_intervention(interventions, "h_final", h_attn + mlp_out)
 
-        logits = self._apply(interventions, "logits", self.unembed(h_final))
+        logits = self._apply_intervention(interventions, "logits", self.unembed(h_final))
         out = logits[:, -1, :]
         if not return_cache:
             return out
@@ -170,3 +170,4 @@ def load_model_from_checkpoint(
     model.to(device)
     model.eval()
     return model, checkpoint
+
