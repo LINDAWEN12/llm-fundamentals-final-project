@@ -1,0 +1,6 @@
+# C: causal tooling, LLM induction probes, tests
+torch>=2.4
+numpy>=1.26
+matplotlib>=3.8
+transformers>=4.44
+pytest>=8.0

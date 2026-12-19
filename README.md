@@ -2,7 +2,7 @@
 
 2026 大模型技术基础课程大作业 · 选题阶段仓库
 
-> 当前状态：选题预提案、分工方案与接口契约草案已完成，组内正在确认分工、接口与实验配置；代码与实验尚未开始（计划先本地小规模验证，再做完整实验）。
+> 当前状态：选题预提案、分工方案与接口契约草案已完成；C 的因果 / LLM 工具与测试已在 `feat/causal-llm` 分支实现，并已跑通 GPT-2 small 的最小 induction head 迁移；A/B 的模型与分析接口及模加法真实因果结果待接入。
 
 ## 组成员与分工
 
@@ -28,6 +28,7 @@
 - [课程大作业说明](docs/2026大模型技术基础课程大作业.docx)
 - [三人分工与任务清单（A/B/C）](docs/三人分工与任务清单.md)（分工草案，待组内确认）
 - [接口契约（A ↔ B ↔ C）](docs/接口契约.md)（v0.1 草案，待 A/B/C 确认）
+- [C 的实现与运行说明](docs/C_实现与运行.md)（因果验证 + LLM 迁移）
 - [审查意见与待组内确认事项](docs/审查意见与待确认事项.md)（供组内讨论，不是最终实验报告）
 
 ## 研究问题
@@ -69,13 +70,33 @@
 - [x] 三人分工方案与项目计划文档整理（待组内确认）
 - [x] A/B/C 接口契约草案（待组内确认）
 - [ ] 组内确认分工、接口、实验配置与助教确认选题
-- [ ] 本地代码与小测试
+- [x] C：因果消融 / activation patching 工具与测试（`feat/causal-llm`）
+- [x] C：LLM induction 检测 / head 消融工具与测试
+- [ ] C：真实模加法因果结果（等 A 的 checkpoint + B 的 key frequencies）
+- [x] C：GPT-2 small induction head 最小结果（3 seeds，32×32；见 [results/llm_induction/gpt2/](results/llm_induction/gpt2/)）
+- [ ] C：LLM 迁移扩展（Pythia / 更大样本 / 报告）
+- [ ] 本地代码与小测试（A/B 模块）
 - [ ] 训练基线复现
-- [ ] 电路发现与因果验证
-- [ ] LLM 迁移验证
+- [ ] 电路发现与因果验证（真实结果）
+- [ ] LLM 迁移验证扩展（Pythia / 更大样本 / 报告）
 - [ ] 最终报告与仓库整理
 
 代码、实验配置与运行命令将在组内确认后补充；最终 README 将按课程要求补齐选题背景、系统设计、环境依赖、运行命令、实验结果与参考资料。
+
+## 当前结果：LLM induction 迁移（初步）
+
+C 分支目前跑通了 GPT-2 small（`gpt2`，revision `607a30d783dfa663caf39e06633721c8d4cfcd7e`）的 3-seed 最小迁移：每个 seed 32 条重复随机 token 序列，`half_length=32`。
+
+- baseline induction loss：`0.341485 ± 0.057242`；
+- 平均 induction score 最高的 heads：`(5,5)=0.9258±0.0021`、`(7,10)=0.9050±0.0040`、`(6,9)=0.9030±0.0065`、`(5,1)=0.8981±0.0109`、`(7,2)=0.8170±0.0023`；
+- head 消融后平均 loss 增加：`(5,1)=+0.484`、`(5,5)=+0.244`、`(6,9)=+0.058`、`(7,2)=+0.021`、`(7,10)=-0.042`；
+- 随机 head 对照（9 次）平均 loss 增加 `+0.074 ± 0.159`。
+
+结果文件：[seeds_summary.md](results/llm_induction/gpt2/seeds_summary.md)、[seeds_summary.json](results/llm_induction/gpt2/seeds_summary.json)、[summary.md](results/llm_induction/gpt2/summary.md)。
+
+![GPT-2 induction score heatmap](results/llm_induction/gpt2/heatmap.png)
+
+**解释边界**：这是单任务、每个 seed 32 条序列的最小迁移验证，不是完整电路结论。`(5,1)` 和 `(5,5)` 的消融效应较稳定；`(7,10)` 的 attention score 很高但消融后 loss 反而下降；随机 head 的方差也较大。因此报告时需要同时给出随机对照和方差，不能仅凭 attention score 下因果结论。真实模加法因果结果仍待 A 的 checkpoint 与 B 的 key frequencies 接入。
 
 ## 参考资料
 
