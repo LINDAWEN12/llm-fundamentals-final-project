@@ -108,6 +108,17 @@ $env:HF_ENDPOINT = "https://hf-mirror.com"
 python scripts/run_induction.py --model-name tiny-gpt2 --num-sequences 4 --half-length 4 --output-dir results/smoke_llm
 ```
 
+- 多 seed 聚合：
+
+```powershell
+python scripts/aggregate_induction.py `
+  --inputs results/llm_induction/gpt2/induction.json `
+           results/llm_induction/gpt2/seed_1/induction.json `
+           results/llm_induction/gpt2/seed_2/induction.json `
+  --output-json results/llm_induction/gpt2/seeds_summary.json `
+  --output-md results/llm_induction/gpt2/seeds_summary.md
+```
+
 ### 4.1 已跑通的真实 GPT-2 small 最小结果（3 seeds）
 
 - 模型：`gpt2`，revision `607a30d783dfa663caf39e06633721c8d4cfcd7e`；每个 seed 32 条序列，`half_length=32`，CPU。
