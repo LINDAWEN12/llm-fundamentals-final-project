@@ -83,6 +83,21 @@
 
 代码、实验配置与运行命令将在组内确认后补充；最终 README 将按课程要求补齐选题背景、系统设计、环境依赖、运行命令、实验结果与参考资料。
 
+## 当前结果：LLM induction 迁移（初步）
+
+C 分支目前跑通了 GPT-2 small（`gpt2`，revision `607a30d783dfa663caf39e06633721c8d4cfcd7e`）的 3-seed 最小迁移：每个 seed 32 条重复随机 token 序列，`half_length=32`。
+
+- baseline induction loss：`0.341485 ± 0.057242`；
+- 平均 induction score 最高的 heads：`(5,5)=0.9258±0.0021`、`(7,10)=0.9050±0.0040`、`(6,9)=0.9030±0.0065`、`(5,1)=0.8981±0.0109`、`(7,2)=0.8170±0.0023`；
+- head 消融后平均 loss 增加：`(5,1)=+0.484`、`(5,5)=+0.244`、`(6,9)=+0.058`、`(7,2)=+0.021`、`(7,10)=-0.042`；
+- 随机 head 对照（9 次）平均 loss 增加 `+0.074 ± 0.159`。
+
+结果文件：[seeds_summary.md](results/llm_induction/gpt2/seeds_summary.md)、[seeds_summary.json](results/llm_induction/gpt2/seeds_summary.json)、[summary.md](results/llm_induction/gpt2/summary.md)。
+
+![GPT-2 induction score heatmap](results/llm_induction/gpt2/heatmap.png)
+
+**解释边界**：这是单任务、每个 seed 32 条序列的最小迁移验证，不是完整电路结论。`(5,1)` 和 `(5,5)` 的消融效应较稳定；`(7,10)` 的 attention score 很高但消融后 loss 反而下降；随机 head 的方差也较大。因此报告时需要同时给出随机对照和方差，不能仅凭 attention score 下因果结论。真实模加法因果结果仍待 A 的 checkpoint 与 B 的 key frequencies 接入。
+
 ## 参考资料
 
 - Power et al. (2022). *Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets*. [arXiv:2201.02177](https://arxiv.org/abs/2201.02177)
