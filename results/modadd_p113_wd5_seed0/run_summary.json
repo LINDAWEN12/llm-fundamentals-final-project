@@ -1,0 +1,22 @@
+{
+  "run_id": "modadd_p113_wd5_seed0",
+  "p": 113,
+  "seed": 0,
+  "train_fraction": 0.3,
+  "weight_decay": 5.0,
+  "label_mode": "clean",
+  "epochs": 40000,
+  "elapsed_sec": 453.58218560000023,
+  "final": {
+    "epoch": 40000,
+    "train_loss": 0.04068193584680557,
+    "train_acc": 1.0,
+    "test_loss": 0.05139338970184326,
+    "test_acc": 1.0,
+    "grad_norm": 0.1455950357064872,
+    "weight_l2": 1669.45547747612,
+    "elapsed_sec": 453.57336959999975
+  },
+  "results_dir": "D:\\LLM\\大作业\\llm-fundamentals-final-project-main\\llm-fundamentals-final-project-main\\results\\modadd_p113_wd5_seed0",
+  "checkpoint_dir": "D:\\LLM\\大作业\\llm-fundamentals-final-project-main\\llm-fundamentals-final-project-main\\checkpoints\\modadd_p113_wd5_seed0"
+}

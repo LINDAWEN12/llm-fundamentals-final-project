@@ -1,0 +1,22 @@
+{
+  "p": 31,
+  "d_model": 128,
+  "n_heads": 4,
+  "d_mlp": 512,
+  "seq_len": 3,
+  "attention_scale": true,
+  "train_fraction": 0.5,
+  "label_mode": "clean",
+  "epochs": 3000,
+  "lr": 0.001,
+  "weight_decay": 1.0,
+  "metric_every": 50,
+  "checkpoint_every": 500,
+  "seed": 0,
+  "device": "cuda",
+  "description": "Smoke test only: P=31 is not a main result (see docs/审查意见与待确认事项.md)",
+  "run_id": "modadd_p31_smoke",
+  "n_train": 480,
+  "n_test": 481,
+  "n_params": 205056
+}
