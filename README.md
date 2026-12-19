@@ -73,12 +73,12 @@
 - [x] C：因果消融 / activation patching 工具与测试（`feat/causal-llm`）
 - [x] C：LLM induction 检测 / head 消融工具与测试
 - [ ] C：真实模加法因果结果（等 A 的 checkpoint + B 的 key frequencies）
-- [x] C：GPT-2 small induction head 最小结果（seed 0，32×32；见 [results/llm_induction/gpt2/](results/llm_induction/gpt2/)）
-- [ ] C：LLM 迁移扩展（多 seed / Pythia / 报告）
+- [x] C：GPT-2 small induction head 最小结果（3 seeds，32×32；见 [results/llm_induction/gpt2/](results/llm_induction/gpt2/)）
+- [ ] C：LLM 迁移扩展（Pythia / 更大样本 / 报告）
 - [ ] 本地代码与小测试（A/B 模块）
 - [ ] 训练基线复现
 - [ ] 电路发现与因果验证（真实结果）
-- [ ] LLM 迁移验证扩展（多 seed / Pythia / 报告）
+- [ ] LLM 迁移验证扩展（Pythia / 更大样本 / 报告）
 - [ ] 最终报告与仓库整理
 
 代码、实验配置与运行命令将在组内确认后补充；最终 README 将按课程要求补齐选题背景、系统设计、环境依赖、运行命令、实验结果与参考资料。

@@ -1,0 +1,221 @@
+{
+  "model_name": "gpt2",
+  "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "num_runs": 3,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "num_sequences": 32,
+  "half_length": 32,
+  "baseline_induction_loss": {
+    "per_seed": [
+      0.29960551857948303,
+      0.40671059489250183,
+      0.3181401491165161
+    ],
+    "mean": 0.3414854208628337,
+    "std": 0.05724181712425326
+  },
+  "top_heads_by_mean_induction_score": [
+    {
+      "layer": 5,
+      "head": 5,
+      "mean_score": 0.9258492787679037,
+      "std_score": 0.002138785940710345,
+      "per_seed_scores": [
+        0.9257115125656128,
+        0.9237827062606812,
+        0.928053617477417
+      ]
+    },
+    {
+      "layer": 7,
+      "head": 10,
+      "mean_score": 0.9049649635950724,
+      "std_score": 0.004033259478433788,
+      "per_seed_scores": [
+        0.9081699252128601,
+        0.9004361629486084,
+        0.9062888026237488
+      ]
+    },
+    {
+      "layer": 6,
+      "head": 9,
+      "mean_score": 0.9029942154884338,
+      "std_score": 0.006463377368621805,
+      "per_seed_scores": [
+        0.8993996381759644,
+        0.899127185344696,
+        0.9104558229446411
+      ]
+    },
+    {
+      "layer": 5,
+      "head": 1,
+      "mean_score": 0.8980760971705118,
+      "std_score": 0.010853986480586305,
+      "per_seed_scores": [
+        0.90414959192276,
+        0.8855449557304382,
+        0.9045337438583374
+      ]
+    },
+    {
+      "layer": 7,
+      "head": 2,
+      "mean_score": 0.8169992764790853,
+      "std_score": 0.002323265891358688,
+      "per_seed_scores": [
+        0.8162820339202881,
+        0.815119206905365,
+        0.8195965886116028
+      ]
+    }
+  ],
+  "head_ablation": [
+    {
+      "layer": 5,
+      "head": 1,
+      "n_runs": 3,
+      "n_top_selections": 3,
+      "n_random_controls": 0,
+      "mean_loss_increase": 0.48387765884399414,
+      "std_loss_increase": 0.03485092791128274,
+      "mean_induction_score": 0.8980760971705118
+    },
+    {
+      "layer": 7,
+      "head": 6,
+      "n_runs": 1,
+      "n_top_selections": 0,
+      "n_random_controls": 1,
+      "mean_loss_increase": 0.4378717243671417,
+      "std_loss_increase": 0.0,
+      "mean_induction_score": 0.04770316928625107
+    },
+    {
+      "layer": 5,
+      "head": 5,
+      "n_runs": 3,
+      "n_top_selections": 3,
+      "n_random_controls": 0,
+      "mean_loss_increase": 0.2435448964436849,
+      "std_loss_increase": 0.011061019764977,
+      "mean_induction_score": 0.9258492787679037
+    },
+    {
+      "layer": 0,
+      "head": 3,
+      "n_runs": 1,
+      "n_top_selections": 0,
+      "n_random_controls": 1,
+      "mean_loss_increase": 0.24022400379180908,
+      "std_loss_increase": 0.0,
+      "mean_induction_score": 3.456500223819603e-07
+    },
+    {
+      "layer": 6,
+      "head": 9,
+      "n_runs": 3,
+      "n_top_selections": 3,
+      "n_random_controls": 0,
+      "mean_loss_increase": 0.05805946389834086,
+      "std_loss_increase": 0.012349234684325219,
+      "mean_induction_score": 0.9029942154884338
+    },
+    {
+      "layer": 6,
+      "head": 3,
+      "n_runs": 1,
+      "n_top_selections": 0,
+      "n_random_controls": 1,
+      "mean_loss_increase": 0.03272339701652527,
+      "std_loss_increase": 0.0,
+      "mean_induction_score": 0.0017530845943838358
+    },
+    {
+      "layer": 7,
+      "head": 2,
+      "n_runs": 3,
+      "n_top_selections": 3,
+      "n_random_controls": 0,
+      "mean_loss_increase": 0.021373470624287922,
+      "std_loss_increase": 0.006405152442226383,
+      "mean_induction_score": 0.8169992764790853
+    },
+    {
+      "layer": 7,
+      "head": 8,
+      "n_runs": 2,
+      "n_top_selections": 0,
+      "n_random_controls": 2,
+      "mean_loss_increase": 0.0004115253686904907,
+      "std_loss_increase": 0.0007618253602586651,
+      "mean_induction_score": 8.685459033586085e-05
+    },
+    {
+      "layer": 4,
+      "head": 7,
+      "n_runs": 1,
+      "n_top_selections": 0,
+      "n_random_controls": 1,
+      "mean_loss_increase": -0.0008518099784851074,
+      "std_loss_increase": 0.0,
+      "mean_induction_score": 0.0010231464402750134
+    },
+    {
+      "layer": 8,
+      "head": 4,
+      "n_runs": 1,
+      "n_top_selections": 0,
+      "n_random_controls": 1,
+      "mean_loss_increase": -0.0018976926803588867,
+      "std_loss_increase": 0.0,
+      "mean_induction_score": 0.00010037249739980325
+    },
+    {
+      "layer": 4,
+      "head": 0,
+      "n_runs": 1,
+      "n_top_selections": 0,
+      "n_random_controls": 1,
+      "mean_loss_increase": -0.00284576416015625,
+      "std_loss_increase": 0.0,
+      "mean_induction_score": 2.9662430733878864e-07
+    },
+    {
+      "layer": 2,
+      "head": 10,
+      "n_runs": 1,
+      "n_top_selections": 0,
+      "n_random_controls": 1,
+      "mean_loss_increase": -0.04215598106384277,
+      "std_loss_increase": 0.0,
+      "mean_induction_score": 0.00241155200637877
+    },
+    {
+      "layer": 7,
+      "head": 10,
+      "n_runs": 3,
+      "n_top_selections": 3,
+      "n_random_controls": 0,
+      "mean_loss_increase": -0.04235681891441345,
+      "std_loss_increase": 0.003174099532779845,
+      "mean_induction_score": 0.9049649635950724
+    }
+  ],
+  "random_control_loss_increase": {
+    "n": 9,
+    "mean": 0.07376565867000157,
+    "std": 0.15942402545340614
+  },
+  "notes": [
+    "Induction probe only; no language-model training.",
+    "Each seed uses independent random token sequences.",
+    "Head ablation zeroes the head slice before the attention output projection.",
+    "A high attention score does not by itself establish a causal role."
+  ]
+}

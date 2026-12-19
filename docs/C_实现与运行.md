@@ -108,14 +108,18 @@ $env:HF_ENDPOINT = "https://hf-mirror.com"
 python scripts/run_induction.py --model-name tiny-gpt2 --num-sequences 4 --half-length 4 --output-dir results/smoke_llm
 ```
 
-### 4.1 已跑通的真实 GPT-2 small 最小结果
+### 4.1 已跑通的真实 GPT-2 small 最小结果（3 seeds）
 
-- 模型：`gpt2`，revision `607a30d783dfa663caf39e06633721c8d4cfcd7e`；32 条序列，`half_length=32`，seed 0，CPU。
-- baseline induction loss：`0.299606`。
-- Top induction score：`(layer 5, head 5)=0.9257`、`(7,10)=0.9082`、`(5,1)=0.9041`、`(6,9)=0.8994`、`(7,2)=0.8163`。
-- head 消融的 loss 增加：`(5,5)=+0.2309`、`(5,1)=+0.4652`、`(7,10)=-0.0449`；随机对照 `(7,6)=+0.4379`、`(4,0)=-0.0028`、`(8,4)=-0.0019`。
-- 结果文件：`results/llm_induction/gpt2/`（`induction.json`、`ablation.csv`、`heatmap.png`、`summary.md`）。
-- 解释边界：这是单 seed、单任务、32 条序列的最小迁移验证，不是完整电路结论。注意 `(7,10)` 的 attention score 很高但消融后 loss 反而下降，随机 head `(7,6)` 的消融影响也很大；因此不能仅凭 attention score 排序下因果结论，后续需要多 seed、更多序列和更严格的随机对照。
+- 模型：`gpt2`，revision `607a30d783dfa663caf39e06633721c8d4cfcd7e`；每个 seed 32 条序列，`half_length=32`，CPU。
+- seeds：0 / 1 / 2；baseline induction loss 均值 `0.341485 ± 0.057242`（per-seed：`0.299606 / 0.406711 / 0.318140`）。
+- Top heads（按平均 induction score）：`(5,5)=0.925849±0.002139`、`(7,10)=0.904965±0.004033`、`(6,9)=0.902994±0.006463`、`(5,1)=0.898076±0.010854`、`(7,2)=0.816999±0.002323`。
+- head 消融的平均 loss 增加：`(5,1)=+0.483878±0.034851`、`(5,5)=+0.243545±0.011061`、`(6,9)=+0.058059±0.012349`、`(7,2)=+0.021373±0.006405`、`(7,10)=-0.042357±0.003174`。
+- 随机 head 对照：9 次，平均 loss 增加 `+0.073766 ± 0.159424`；其中 `(7,6)` 单次为 `+0.437872`，说明随机对照的方差也很大。
+- 结果文件：
+  - seed 0：`results/llm_induction/gpt2/induction.json`；
+  - seed 1 / 2：`results/llm_induction/gpt2/seed_1/`、`seed_2/`；
+  - 聚合：`results/llm_induction/gpt2/seeds_summary.json`、`seeds_summary.md`。
+- 解释边界：这是 3 seed、单任务、每个 seed 32 条序列的最小迁移验证，不是完整电路结论。`(5,1)` 和 `(5,5)` 的消融影响稳定且较大；`(7,10)` 的 Attention score 很高但消融后 loss 反而下降；随机 head 也可能产生较大影响。因此不能仅凭 attention score 排序下因果结论，需要更多序列、更严格的对照和后续实验。
 
 ## 5. 当前依赖与边界
 
