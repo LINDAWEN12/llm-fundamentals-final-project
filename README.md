@@ -2,7 +2,7 @@
 
 2026 大模型技术基础课程大作业 · 选题阶段仓库
 
-> 当前状态：选题预提案、分工方案与接口契约草案已完成；C 的因果 / LLM 工具与测试已在 `feat/causal-llm` 分支实现，并已跑通 GPT-2 small 的最小 induction head 迁移；A/B 的模型与分析接口及模加法真实因果结果待接入。
+> 当前状态：A 的训练管线、`P=113` baseline（3 seeds）与因素实验已全部完成并复现 Grokking；C 的因果 / LLM 工具与测试已实现，并已跑通 GPT-2 small 的最小 induction head 迁移；B 的 Fourier/电路分析与基于真实 checkpoint 的模加法因果结果待接入。
 
 ## 组成员与分工
 
@@ -28,6 +28,7 @@
 - [课程大作业说明](docs/2026大模型技术基础课程大作业.docx)
 - [三人分工与任务清单（A/B/C）](docs/三人分工与任务清单.md)（分工草案，待组内确认）
 - [接口契约（A ↔ B ↔ C）](docs/接口契约.md)（v0.1 草案，待 A/B/C 确认）
+- [A 的实现与运行说明](docs/A_实现与运行.md)（训练管线 + baseline + 因素实验）
 - [C 的实现与运行说明](docs/C_实现与运行.md)（因果验证 + LLM 迁移）
 - [审查意见与待组内确认事项](docs/审查意见与待确认事项.md)（供组内讨论，不是最终实验报告）
 
@@ -45,6 +46,51 @@
 3. 用激活替换、路径替换和组件消融做因果验证；
 4. 比较数据比例、weight decay 与随机种子对“记忆—算法”电路竞争的影响；
 5. 在 GPT-2 small / Pythia-70M 上做 induction head 迁移验证。
+
+## 目录结构
+
+```text
+configs/        训练配置（P=113 baseline / P=53 wd=5 / P=31 smoke）
+src/            A：model.py（ModAddTransformer / 契约接口）、data.py、train.py
+analysis/       B/C：patching.py（C 因果干预）、induction.py（C LLM induction），B 的 fourier.py 待加
+scripts/        训练、实验矩阵、绘图、汇总、因果与 induction 入口
+tests/          pytest 接口契约与端到端测试
+results/        小体积可复现结果：metrics.csv / split.npz / 汇总表 / C 的 LLM 结果
+figures/        各 run 的 train/test 曲线图
+docs/           选题、分工、接口契约、A/C 实现说明、审查记录
+checkpoints/    本地训练产出（不入 git）
+```
+
+## 环境依赖
+
+- Python 3.10+；依赖见 [requirements.txt](requirements.txt)（`torch`、`numpy`、`matplotlib`、`transformers`、`pytest`）；
+- 本次训练实测环境：Python 3.13、torch 2.7.1+cu126、RTX 4070 Laptop GPU（8GB）；无 GPU 时用 `--device cpu` 也可运行（较慢，审查记录的 CPU 估算约 90 ms/epoch）；
+- 不训练语言模型；GPT-2 只做推理与消融，缓存与权重不进 git。
+
+## 运行命令
+
+```powershell
+# 运行全部测试（接口契约 + 端到端）
+python -m pytest -q
+
+# A：训练单次 run（config + CLI 覆盖）
+python scripts/train_modadd.py --config configs/p113_baseline.json --run-id modadd_p113_seed0 --seed 0 --device cuda
+
+# A：整套实验（smoke / baseline seeds / 因素实验 / 对照；已完成 run 自动跳过）
+python scripts/run_experiments.py --suite all --device cuda
+
+# A：画曲线与汇总表
+python scripts/plot_metrics.py --run-id modadd_p113_seed0
+python scripts/summarize_runs.py
+
+# C：模加法因果实验（需要 A 的 checkpoint + split，B 有 key_frequencies 时自动加 Fourier 行）
+python scripts/run_causal.py --checkpoint checkpoints/modadd_p113_seed0/step_040000.pt --run-id modadd_p113_seed0 --model-module src.model --device cuda
+
+# C：LLM induction 迁移（详见 docs/C_实现与运行.md）
+python scripts/run_induction.py --model-name gpt2 --num-sequences 32 --half-length 32 --top-k 5 --random-heads 3
+```
+
+A 的模型/checkpoint/split 接口与给 B/C 的交接说明见 [A 的实现与运行说明](docs/A_实现与运行.md) 与 [接口契约](docs/接口契约.md)。
 
 ## 实验配置与待组内确认事项
 
@@ -70,18 +116,43 @@
 - [x] 三人分工方案与项目计划文档整理（待组内确认）
 - [x] A/B/C 接口契约草案（待组内确认）
 - [ ] 组内确认分工、接口、实验配置与助教确认选题
+- [x] A：模型 / 数据 / 训练管线与契约测试（`src/`、`configs/`、`scripts/`、`tests/`）
+- [x] A：`P=113` baseline 复现（seed 0/1/2，3 个 seed 全部 Grokking；checkpoint + metrics + split）
+- [x] A：因素实验与对照（数据比例 0.2/0.5、wd 0.1/5.0、shuffled-label、P=53 wd=5）
 - [x] C：因果消融 / activation patching 工具与测试（`feat/causal-llm`）
 - [x] C：LLM induction 检测 / head 消融工具与测试
-- [ ] C：真实模加法因果结果（等 A 的 checkpoint + B 的 key frequencies）
+- [ ] C：真实模加法因果结果（等 A 的 checkpoint + B 的 key frequencies；A 的 checkpoint 已就绪）
 - [x] C：GPT-2 small induction head 最小结果（3 seeds，32×32；见 [results/llm_induction/gpt2/](results/llm_induction/gpt2/)）
 - [ ] C：LLM 迁移扩展（Pythia / 更大样本 / 报告）
-- [ ] 本地代码与小测试（A/B 模块）
-- [ ] 训练基线复现
+- [ ] B：Fourier / progress measures 工具与电路假设（待接入）
 - [ ] 电路发现与因果验证（真实结果）
-- [ ] LLM 迁移验证扩展（Pythia / 更大样本 / 报告）
 - [ ] 最终报告与仓库整理
 
-代码、实验配置与运行命令将在组内确认后补充；最终 README 将按课程要求补齐选题背景、系统设计、环境依赖、运行命令、实验结果与参考资料。
+环境依赖、运行命令与 A 的 baseline / 因素实验已完成；A 的 checkpoint 已通过 C 的 `scripts/run_causal.py` 联调（输出到被忽略的 `results/smoke_causal_p113/`，Fourier 行因缺少 B 的 `key_frequencies.json` 自动跳过）。B 的 Fourier 分析与基于真实 checkpoint 的模加法因果正式结果、最终报告将在后续补充。已知问题与限制见 [docs/A_实现与运行.md](docs/A_实现与运行.md) 第 9 节。
+
+## 当前结果：模加法 Grokking（A，复现与因素实验）
+
+主配置 `P=113`、`d_model=128`、4 heads、MLP 512、30% 训练数据、full-batch AdamW（`lr=1e-3`、`wd=1`、40k epoch），3 个 seed 全部复现 Grokking（先记忆后泛化，约 100–300 epoch train acc 到 1.0，test acc 在约 3k–8k epoch 骤升到 1.0）。每个 run 保存 `results/{run_id}/metrics.csv`、`split.npz` 与每 1k epoch 的 checkpoint（不入 git）。
+
+| 实验 | run_id | 数据比例 | wd | seed | 最终 test acc | Grokking epoch |
+| --- | --- | --- | --- | --- | --- | --- |
+| baseline | `modadd_p113_seed0` | 0.3 | 1.0 | 0 | 1.0000 | 3900 |
+| baseline | `modadd_p113_seed1` | 0.3 | 1.0 | 1 | 1.0000 | 3100 |
+| baseline | `modadd_p113_seed2` | 0.3 | 1.0 | 2 | 1.0000 | 8300 |
+| 数据比例 | `modadd_p113_df20_seed0` | 0.2 | 1.0 | 0 | 0.0135 | —（40k 未泛化） |
+| 数据比例 | `modadd_p113_df50_seed0` | 0.5 | 1.0 | 0 | 1.0000 | 800 |
+| weight decay | `modadd_p113_wd0p1_seed0` | 0.3 | 0.1 | 0 | 0.9737 | 37800 |
+| weight decay | `modadd_p113_wd5_seed0` | 0.3 | 5.0 | 0 | 1.0000 | 700 |
+| 打乱标签对照 | `modadd_p113_shuffled_seed0` | 0.3 | 1.0 | 0 | 0.0088（≈1/113） | — |
+| 降级验证 | `modadd_p53_wd5_seed0` | 0.3 | 5.0 | 0 | 1.0000 | 1400（P=53） |
+
+> `Grokking epoch` = 第一个 `train_acc ≥ 0.9 且 test_acc ≥ 0.9` 的已记录 epoch（每 100 epoch 记录）。完整汇总：[results/experiment_summary.md](results/experiment_summary.md)（[csv](results/experiment_summary.csv)）；实现与细节见 [docs/A_实现与运行.md](docs/A_实现与运行.md)。
+
+![P=113 baseline seed 0](figures/modadd_p113_seed0/metrics.png)
+
+**要点**：weight decay 越大 Grokking 越早（wd=5 → 约 700 epoch），wd=0.1 大幅推迟且 40k 内未完全泛化；数据比例 50% 加速（约 800 epoch），20% 在 40k 内未泛化（负结果）；打乱标签模型只能记忆训练集（test acc ≈ 随机）；P=53 需配 `wd=5` 才 Grokking（约 1400 epoch）。
+
+**已知问题与限制**：Grokking 发生步数（约 3.1k–8.3k）早于论文图示的约 10k 且 seed 方差较大；因素实验固定 seed 0（单点估计）；`df20` 为 40k 内未泛化的负结果、`wd=0.1` 未完全收敛；B 的 `key_frequencies.json` 与 `analysis/fourier.py` 尚未提供，因此 C 的 Fourier 因果行暂时跳过；checkpoint 不保存 optimizer 状态（不支持续训）；组员姓名/学号仍为占位。详见 [docs/A_实现与运行.md](docs/A_实现与运行.md) 第 9 节。
 
 ## 当前结果：LLM induction 迁移（初步）
 
