@@ -175,5 +175,5 @@ python scripts/run_causal.py `
 - **shuffled-label 对照 checkpoint 已入 git**：`checkpoints/modadd_p113_shuffled_seed0/step_040000.pt`，C 可直接用它做随机标签对照。
 - **checkpoint 不保存 `optimizer_state_dict`**：契约中该项为可选；当前不支持从 checkpoint 恢复训练，如需续训需补充保存。
 - **CPU 路径未重新计时**：代码支持 `--device cpu`，但本次完整 40k 实验均在 RTX 4070 上完成；CPU 耗时会明显更长（审查记录估算约 1 小时/次）。
-- **远端提交方式**：上游 `LINDAWEN12/llm-fundamentals-final-project` 无本账号写权限，A 的交付通过 fork（`dhb-1/llm-fundamentals-final-project`）的 `feat/training` 分支 PR #2 提交，需仓库所有者合并；README 中 A 的姓名/学号已填（段涵博 / 241250094），B/C 待组内确认后补充，组内确认清单未勾选。
+- **远端提交方式**：A 的代码交付通过 fork（`dhb-1/llm-fundamentals-final-project`）的 `feat/training` 分支 PR #2 合并进上游 `LINDAWEN12/llm-fundamentals-final-project` 的 `main`；checkpoint 提交（`72f4fd1`）随后直接合并进上游 `main`。README 中 A 的姓名/学号已填（段涵博 / 241250094），B/C 待组内确认后补充，组内确认清单未勾选。
 - `results/smoke_causal/` 与 `results/smoke_causal_p113/` 为 C 脚本的联调产物（被 `.gitignore` 的 `results/smoke*/` 排除，不在交付 zip 中）。
