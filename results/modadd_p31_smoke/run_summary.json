@@ -1,0 +1,22 @@
+{
+  "run_id": "modadd_p31_smoke",
+  "p": 31,
+  "seed": 0,
+  "train_fraction": 0.5,
+  "weight_decay": 1.0,
+  "label_mode": "clean",
+  "epochs": 3000,
+  "elapsed_sec": 7.508932900000218,
+  "final": {
+    "epoch": 3000,
+    "train_loss": 0.00017072405898943543,
+    "train_acc": 1.0,
+    "test_loss": 1.9954993724822998,
+    "test_acc": 0.644490659236908,
+    "grad_norm": 0.0006200377742304513,
+    "weight_l2": 1210.493641614914,
+    "elapsed_sec": 7.499855099999877
+  },
+  "results_dir": "D:\\LLM\\大作业\\llm-fundamentals-final-project-main\\llm-fundamentals-final-project-main\\results\\modadd_p31_smoke",
+  "checkpoint_dir": "D:\\LLM\\大作业\\llm-fundamentals-final-project-main\\llm-fundamentals-final-project-main\\checkpoints\\modadd_p31_smoke"
+}

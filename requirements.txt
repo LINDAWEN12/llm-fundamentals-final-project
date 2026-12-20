@@ -1,3 +1,4 @@
+# A: training pipeline (src/, scripts/, tests/)
 # C: causal tooling, LLM induction probes, tests
 torch>=2.4
 numpy>=1.26
