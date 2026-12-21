@@ -1,8 +1,8 @@
 # 从记忆到算法：Transformer 的 Grokking 电路与 LLM 可解释性
 
-2026 大模型技术基础课程大作业 · 选题阶段仓库
+2026 大模型技术基础课程大作业 · 最终提交仓库
 
-> 当前状态：A 的训练管线、`P=113` baseline（3 seeds）与因素实验已全部完成并复现 Grokking；B 的 Fourier 谱、key frequencies、progress measures、电路假设与全部 run 的图表已完成；C 已在 10 个 run 上完成真实模加法因果验证（Fourier 消融、head/neuron/group 消融、activation patching 与对照），并已跑通 GPT-2 small 的 3-seed induction head 迁移；最终报告与仓库整理待完成。
+> 当前状态：项目已完成。A 的训练管线、`P=113` baseline（3 seeds）与因素实验已全部完成并复现 Grokking；B 的 Fourier 谱、key frequencies、progress measures、电路假设与全部 run 的图表已完成；C 已在 10 个 run 上完成真实模加法因果验证（Fourier 消融、head/neuron/group 消融、activation patching 与对照），并已跑通 GPT-2 small 的 3-seed induction head 迁移；最终报告见 [docs/最终报告.md](docs/最终报告.md)。
 
 ## 组成员与分工
 
@@ -24,14 +24,16 @@
 
 ## 当前文档
 
+- [最终报告（整合 A/B/C 的方法与结果）](docs/最终报告.md)
+- [A 最终集成工作总结（接手时的进度与本轮改动）](docs/A_最终集成工作总结.md)
 - [选题说明](docs/选题说明_Transformer机制可解释性.docx)
 - [课程大作业说明](docs/2026大模型技术基础课程大作业.docx)
-- [三人分工与任务清单（A/B/C）](docs/三人分工与任务清单.md)（分工草案，待组内确认）
-- [接口契约（A ↔ B ↔ C）](docs/接口契约.md)（v0.1 草案，待 A/B/C 确认）
+- [三人分工与任务清单（A/B/C）](docs/三人分工与任务清单.md)
+- [接口契约（A ↔ B ↔ C）](docs/接口契约.md)
 - [A 的实现与运行说明](docs/A_实现与运行.md)（训练管线 + baseline + 因素实验）
 - [B 的实现与运行说明](docs/B_实现与运行.md)（Fourier 分析 + progress measures + 电路假设）
 - [C 的实现与运行说明](docs/C_实现与运行.md)（因果验证 + LLM 迁移）
-- [审查意见与待组内确认事项](docs/审查意见与待确认事项.md)（供组内讨论，不是最终实验报告）
+- [审查意见与待组内确认事项](docs/审查意见与待确认事项.md)（项目前期的审查记录，不是最终实验报告）
 
 ## 研究问题
 
@@ -99,15 +101,15 @@ python scripts/run_induction.py --model-name gpt2 --num-sequences 32 --half-leng
 
 A 的模型/checkpoint/split 接口与给 B/C 的交接说明见 [A 的实现与运行说明](docs/A_实现与运行.md) 与 [接口契约](docs/接口契约.md)。
 
-## 实验配置与待组内确认事项
+## 实验配置
 
-> 详细审查记录见 [审查意见与待确认事项](docs/审查意见与待确认事项.md)。以下为现行建议，最终配置以组内讨论与助教反馈为准。
+> 详细审查记录见 [审查意见与待确认事项](docs/审查意见与待确认事项.md)（项目前期记录）；以下为最终采用的配置。
 
 - **主实验规模**：建议以 Nanda 的主配置 `P=113` 为基线；论文附录 C.2.2 报告 `P=53` 在原始 `weight_decay=1` 下不泛化，需要把 `weight_decay` 提高到约 `5` 才出现 Grokking；`P=31` 论文未报告结果，只适合做 smoke test，不宜作为主结果。
 - **模型实现**：1 层 ReLU Transformer，`d_model=128`、4 个 attention head、MLP 512；无 LayerNorm，embed/unembed 不共享，使用 learned positional embeddings；输入为 `a b =`，在 `=` 位置预测 `(a+b) mod p`。
 - **算力**：审查时在本机做的快速计时约为 90 ms/epoch，按 40k epoch 推算约 1 小时/次；T4 仍可加速，但不应成为启动代码的前提。55.13 元云券是否可用于 GPU、单价与附加费用需先确认。
 - **范围**：先保证 MVP（Grokking 基线、Fourier/progress measures、至少一个因果结论）；因素研究与 LLM 迁移按时间和算力决定，冲高项后置。
-- **接口契约**：A/B/C 之间的模型、checkpoint、split、key frequencies 与结果字段见 [接口契约](docs/接口契约.md)（草案，待确认）。写代码前先确认契约，避免联调时字段或语义不一致。
+- **接口契约**：A/B/C 之间的模型、checkpoint、split、key frequencies 与结果字段见 [接口契约](docs/接口契约.md)。
 
 ## 预期成果
 
@@ -120,9 +122,9 @@ A 的模型/checkpoint/split 接口与给 B/C 的交接说明见 [A 的实现与
 ## 当前进度
 
 - [x] 选题说明与初步研究设计
-- [x] 三人分工方案与项目计划文档整理（待组内确认）
-- [x] A/B/C 接口契约草案（待组内确认）
-- [ ] 组内确认分工、接口、实验配置与助教确认选题
+- [x] 三人分工方案与项目计划文档整理
+- [x] A/B/C 接口契约
+- [x] 组内确认分工、接口与实验配置
 - [x] A：模型 / 数据 / 训练管线与契约测试（`src/`、`configs/`、`scripts/`、`tests/`）
 - [x] A：`P=113` baseline 复现（seed 0/1/2，3 个 seed 全部 Grokking；checkpoint + metrics + split）
 - [x] A：因素实验与对照（数据比例 0.2/0.5、wd 0.1/5.0、shuffled-label、P=53 wd=5）
@@ -130,13 +132,13 @@ A 的模型/checkpoint/split 接口与给 B/C 的交接说明见 [A 的实现与
 - [x] C：LLM induction 检测 / head 消融工具与测试
 - [x] C：真实模加法因果结果（10 个 run；见 [results/causal_summary.md](results/causal_summary.md)）
 - [x] C：GPT-2 small induction head 最小结果（3 seeds，32×32；见 [results/llm_induction/gpt2/](results/llm_induction/gpt2/)）
-- [ ] C：LLM 迁移扩展（Pythia / 更大样本 / 报告）
+- [ ] C：LLM 迁移扩展（Pythia / 更大样本，可选扩展，未做）
 - [x] B：Fourier / progress measures 工具与电路假设（`analysis/fourier.py`、`scripts/run_fourier.py`、`scripts/run_progress.py`、`tests/test_fourier.py`）
 - [x] B：全部 run 的 `key_frequencies.json` / `circuit_hypotheses.json`、progress measures 与 Fourier / progress / 电路图
 - [x] 电路发现与因果验证（B 的权重层面假设 + C 的真实消融/patching 结果）
-- [ ] 最终报告与仓库整理
+- [x] 最终报告与仓库整理（[docs/最终报告.md](docs/最终报告.md)）
 
-环境依赖、运行命令与 A 的 baseline / 因素实验已完成；B 的 Fourier 分析、key frequencies、progress measures、电路假设与全部 run 的图表已完成（见下节与 [docs/B_实现与运行.md](docs/B_实现与运行.md)）；C 已在 10 个 run 上完成真实模加法因果验证并汇总到 [results/causal_summary.md](results/causal_summary.md)。最终报告与仓库整理待完成。已知问题与限制见 [docs/A_实现与运行.md](docs/A_实现与运行.md) 第 9 节与 [docs/B_实现与运行.md](docs/B_实现与运行.md) 第 6 节。
+A 的 baseline / 因素实验、B 的 Fourier 分析、key frequencies、progress measures、电路假设与全部 run 的图表、C 的 10-run 真实模加法因果验证与 GPT-2 induction 最小结果均已完成，汇总见下节与 [docs/最终报告.md](docs/最终报告.md)。已知问题与限制见 [docs/A_实现与运行.md](docs/A_实现与运行.md) 第 9 节、[docs/B_实现与运行.md](docs/B_实现与运行.md) 第 6 节与最终报告第 6 节。
 
 ## 当前结果：模加法 Grokking（A，复现与因素实验）
 
@@ -160,7 +162,7 @@ A 的模型/checkpoint/split 接口与给 B/C 的交接说明见 [A 的实现与
 
 **要点**：weight decay 越大 Grokking 越早（wd=5 → 约 700 epoch），wd=0.1 大幅推迟且 40k 内未完全泛化；数据比例 50% 加速（约 800 epoch），20% 在 40k 内未泛化（负结果）；打乱标签模型只能记忆训练集（test acc ≈ 随机）；P=53 需配 `wd=5` 才 Grokking（约 1400 epoch）。
 
-**已知问题与限制**：Grokking 发生步数（约 3.1k–8.3k）早于论文图示的约 10k 且 seed 方差较大；因素实验固定 seed 0（单点估计）；`df20` 为 40k 内未泛化的负结果、`wd=0.1` 未完全收敛；B 的 `key_frequencies.json` 已全部提供，C 的正式模加法因果结果待运行（B 的 key frequency 阈值为启发式、不同 seed 的频率集合不同）；checkpoint 不保存 optimizer 状态（不支持续训）；A 的姓名/学号已填写，B/C 姓名/学号仍为占位。详见 [docs/A_实现与运行.md](docs/A_实现与运行.md) 第 9 节。
+**已知问题与限制**：Grokking 发生步数（约 3.1k–8.3k）早于论文图示的约 10k 且 seed 方差较大；因素实验固定 seed 0（单点估计）；`df20` 为 40k 内未泛化的负结果、`wd=0.1` 未完全收敛；B 的 key frequency 阈值为启发式、不同 seed 的频率集合不同；checkpoint 不保存 optimizer 状态（不支持续训）。详见 [docs/A_实现与运行.md](docs/A_实现与运行.md) 第 9 节与 [docs/最终报告.md](docs/最终报告.md) 第 6 节。
 
 ## 当前结果：Fourier 分析、progress measures 与电路假设（B）
 
@@ -232,6 +234,14 @@ C 分支目前跑通了 GPT-2 small（`gpt2`，revision `607a30d783dfa663caf39e0
 ![GPT-2 induction score heatmap](results/llm_induction/gpt2/heatmap.png)
 
 **解释边界**：这是单任务、每个 seed 32 条序列的最小迁移验证，不是完整电路结论。`(5,1)` 和 `(5,5)` 的消融效应较稳定；`(7,10)` 的 attention score 很高但消融后 loss 反而下降；随机 head 的方差也较大。因此报告时需要同时给出随机对照和方差，不能仅凭 attention score 下因果结论。真实模加法因果结果见上一节。
+
+## 许可证与引用声明
+
+- **本仓库代码**：MIT License，见 [LICENSE](LICENSE)。
+- **模加法模型、训练与分析代码**：由本组三人独立实现；方法复现自 Nanda et al. (2023) 的模加法 Grokking 电路分析（见 [参考资料](#参考资料)），未直接拷贝第三方实现代码。
+- **开源依赖**（均为仓库依赖，不随仓库分发）：PyTorch（BSD-3-Clause）、NumPy（BSD-3-Clause）、Matplotlib（Matplotlib License）、HuggingFace Transformers（Apache-2.0）、pytest（MIT）。版本范围见 [requirements.txt](requirements.txt)。
+- **预训练模型**：GPT-2 small（`gpt2`，OpenAI），通过 HuggingFace 模型仓库加载，固定 revision `607a30d783dfa663caf39e06633721c8d4cfcd7e`；仅用于推理与 head 消融，不训练语言模型，模型权重不随仓库分发。来源与许可条款以 HuggingFace 模型卡（`openai-community/gpt2`）为准。
+- 本项目未使用 Pythia-70M（作为可选扩展未做）。
 
 ## 参考资料
 

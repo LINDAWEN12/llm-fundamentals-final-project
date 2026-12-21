@@ -171,7 +171,7 @@ python scripts/run_causal.py `
 
 - **Grokking 时机与论文存在差异**：baseline 3 个 seed 的 Grokking epoch 约 3.1k–8.3k，早于论文图示的约 10k，且 seed 间方差较大；可能与初始化细节有关。不影响“3 个 seed 全部复现 Grokking”的主结论，报告中应如实注明。
 - **因素实验只跑了 seed 0**：数据比例、weight decay 各点是单 seed 点估计，未做多 seed 方差；`df20` 只训练到 40k，未确认更长训练是否最终泛化（当前作为负结果报告）；`wd0.1` 40k 结束时 test acc 0.9737，未完全达到 1.0。
-- **B 尚未接入**：`analysis/fourier.py`、`results/{run_id}/key_frequencies.json`、`circuit_hypotheses.json` 尚未提供，C 的 `run_causal.py` 会自动跳过 Fourier 空间消融行；正式模加法因果结果仍需 B 接入后由 C 运行并写入 `results/{run_id}/causal/`。
+- **B / C 已接入（2026-12-21 更新）**：B 的 `analysis/fourier.py`、全部 run 的 `key_frequencies.json` / `circuit_hypotheses.json` 已提供，C 的 `run_causal.py` 已在 10 个 run 上完成真实因果实验并写入 `results/{run_id}/causal/`；汇总见 [results/causal_summary.md](../results/causal_summary.md)，整体结论见 [最终报告](最终报告.md)。
 - **shuffled-label 对照 checkpoint 已入 git**：`checkpoints/modadd_p113_shuffled_seed0/step_040000.pt`，C 可直接用它做随机标签对照。
 - **checkpoint 不保存 `optimizer_state_dict`**：契约中该项为可选；当前不支持从 checkpoint 恢复训练，如需续训需补充保存。
 - **CPU 路径未重新计时**：代码支持 `--device cpu`，但本次完整 40k 实验均在 RTX 4070 上完成；CPU 耗时会明显更长（审查记录估算约 1 小时/次）。
