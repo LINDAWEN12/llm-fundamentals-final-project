@@ -1,0 +1,410 @@
+{
+  "p": 113,
+  "run_id": "modadd_p113_df50_seed0",
+  "checkpoint": "checkpoints/modadd_p113_df50_seed0/step_040000.pt",
+  "key_frequencies": [
+    8,
+    16,
+    30,
+    56
+  ],
+  "method": "neuron_logit_threshold0.05",
+  "source": "neuron_logit",
+  "gini": 0.9166257904494433,
+  "n_key_frequencies": 4,
+  "spectrum": [
+    {
+      "frequency": 1,
+      "embedding": 0.47384208158748514,
+      "unembedding": 0.04618518261809396,
+      "combined": 0.5070810925318615,
+      "neuron_logit": 0.7736699800935525
+    },
+    {
+      "frequency": 2,
+      "embedding": 0.14152341785938724,
+      "unembedding": 0.007980543425876183,
+      "combined": 0.14909915058947926,
+      "neuron_logit": 0.17098105738042702
+    },
+    {
+      "frequency": 3,
+      "embedding": 0.08454743828047653,
+      "unembedding": 0.00391097797437916,
+      "combined": 0.08538483624807901,
+      "neuron_logit": 0.05194074380464174
+    },
+    {
+      "frequency": 4,
+      "embedding": 0.06830891361486773,
+      "unembedding": 0.003911389887180096,
+      "combined": 0.0734886303323938,
+      "neuron_logit": 0.04737383306868029
+    },
+    {
+      "frequency": 5,
+      "embedding": 0.044421349376414725,
+      "unembedding": 0.0026666776844649982,
+      "combined": 0.04697367532185212,
+      "neuron_logit": 0.015626887811587997
+    },
+    {
+      "frequency": 6,
+      "embedding": 0.040153187512755026,
+      "unembedding": 0.003274697362382239,
+      "combined": 0.045372668541028324,
+      "neuron_logit": 0.03237461297187296
+    },
+    {
+      "frequency": 7,
+      "embedding": 0.10312686746869176,
+      "unembedding": 0.005017630470808106,
+      "combined": 0.10999340001356592,
+      "neuron_logit": 0.10229342994610108
+    },
+    {
+      "frequency": 8,
+      "embedding": 24.147679305354103,
+      "unembedding": 0.4588783767529313,
+      "combined": 24.982013427030665,
+      "neuron_logit": 32.685401122237835
+    },
+    {
+      "frequency": 9,
+      "embedding": 0.07538695541802881,
+      "unembedding": 0.004283024852540084,
+      "combined": 0.0836321103722979,
+      "neuron_logit": 0.05078027788841917
+    },
+    {
+      "frequency": 10,
+      "embedding": 0.10313084874006526,
+      "unembedding": 0.0040838364502099765,
+      "combined": 0.10714089297043325,
+      "neuron_logit": 0.041638019311796635
+    },
+    {
+      "frequency": 11,
+      "embedding": 0.0685973813773324,
+      "unembedding": 0.004398530366041727,
+      "combined": 0.07181404979893313,
+      "neuron_logit": 0.02921405005429056
+    },
+    {
+      "frequency": 12,
+      "embedding": 0.040264732590429085,
+      "unembedding": 0.004745394686535053,
+      "combined": 0.044137900335165334,
+      "neuron_logit": 0.05249524189711656
+    },
+    {
+      "frequency": 13,
+      "embedding": 0.04243605111339329,
+      "unembedding": 0.002829032642088229,
+      "combined": 0.04393397215980477,
+      "neuron_logit": 0.011025314631499937
+    },
+    {
+      "frequency": 14,
+      "embedding": 0.09627378436663286,
+      "unembedding": 0.005441028820383933,
+      "combined": 0.10167305354630722,
+      "neuron_logit": 0.04719321143093671
+    },
+    {
+      "frequency": 15,
+      "embedding": 0.13163722654652116,
+      "unembedding": 0.004737614863125088,
+      "combined": 0.1421719496222612,
+      "neuron_logit": 0.04556712159962155
+    },
+    {
+      "frequency": 16,
+      "embedding": 10.626464846613375,
+      "unembedding": 0.18064908780282357,
+      "combined": 10.715536060154081,
+      "neuron_logit": 5.148838414542236
+    },
+    {
+      "frequency": 17,
+      "embedding": 0.14473601281905119,
+      "unembedding": 0.004739932199594219,
+      "combined": 0.15419495010854503,
+      "neuron_logit": 0.06862657072292815
+    },
+    {
+      "frequency": 18,
+      "embedding": 0.054527329706213865,
+      "unembedding": 0.006419374825722496,
+      "combined": 0.0633456554753772,
+      "neuron_logit": 0.05134268568654186
+    },
+    {
+      "frequency": 19,
+      "embedding": 0.049492103521200766,
+      "unembedding": 0.006134146177416058,
+      "combined": 0.05752712498178389,
+      "neuron_logit": 0.0642684008130041
+    },
+    {
+      "frequency": 20,
+      "embedding": 0.03515181361237688,
+      "unembedding": 0.002994386711290596,
+      "combined": 0.036119558999055904,
+      "neuron_logit": 0.016532844374317273
+    },
+    {
+      "frequency": 21,
+      "embedding": 0.03166278028033755,
+      "unembedding": 0.002261846591811085,
+      "combined": 0.03478430303335013,
+      "neuron_logit": 0.021063307296846
+    },
+    {
+      "frequency": 22,
+      "embedding": 0.05981400903752306,
+      "unembedding": 0.008922608763760234,
+      "combined": 0.07122965546945773,
+      "neuron_logit": 0.1052104769157008
+    },
+    {
+      "frequency": 23,
+      "embedding": 0.08657946551965347,
+      "unembedding": 0.004614338906383944,
+      "combined": 0.09251930375272248,
+      "neuron_logit": 0.09717931333796863
+    },
+    {
+      "frequency": 24,
+      "embedding": 0.17972690851301532,
+      "unembedding": 0.01023537121550415,
+      "combined": 0.19282450977436416,
+      "neuron_logit": 0.3314234464427769
+    },
+    {
+      "frequency": 25,
+      "embedding": 0.11297425321605803,
+      "unembedding": 0.005186336648827323,
+      "combined": 0.12188556205264009,
+      "neuron_logit": 0.0958230007731642
+    },
+    {
+      "frequency": 26,
+      "embedding": 0.0697351720893611,
+      "unembedding": 0.018847051694962293,
+      "combined": 0.0982764531484277,
+      "neuron_logit": 0.38481144594163363
+    },
+    {
+      "frequency": 27,
+      "embedding": 0.07438039363241648,
+      "unembedding": 0.016666551235085585,
+      "combined": 0.09116190898020171,
+      "neuron_logit": 0.2249027120883034
+    },
+    {
+      "frequency": 28,
+      "embedding": 0.04608440913486632,
+      "unembedding": 0.004853635268225176,
+      "combined": 0.053190709222721205,
+      "neuron_logit": 0.06277843003406922
+    },
+    {
+      "frequency": 29,
+      "embedding": 0.06149762511436555,
+      "unembedding": 0.006369139517122473,
+      "combined": 0.06935519713986613,
+      "neuron_logit": 0.1237965394718039
+    },
+    {
+      "frequency": 30,
+      "embedding": 25.50683331360495,
+      "unembedding": 0.3487097334120011,
+      "combined": 25.351796413785856,
+      "neuron_logit": 19.175624481670887
+    },
+    {
+      "frequency": 31,
+      "embedding": 0.07185386293993407,
+      "unembedding": 0.0057280086499898065,
+      "combined": 0.07302090670191472,
+      "neuron_logit": 0.10785388558244667
+    },
+    {
+      "frequency": 32,
+      "embedding": 0.23968480955734603,
+      "unembedding": 0.006206301665838877,
+      "combined": 0.2455697516671548,
+      "neuron_logit": 0.060971349174521294
+    },
+    {
+      "frequency": 33,
+      "embedding": 0.09498030234769089,
+      "unembedding": 0.00322641947922542,
+      "combined": 0.09714392571983668,
+      "neuron_logit": 0.03326816301383708
+    },
+    {
+      "frequency": 34,
+      "embedding": 0.04728189376017878,
+      "unembedding": 0.004666184129576445,
+      "combined": 0.05462913061234102,
+      "neuron_logit": 0.052110400887193
+    },
+    {
+      "frequency": 35,
+      "embedding": 0.05328178570468003,
+      "unembedding": 0.004489972051931984,
+      "combined": 0.0604601577840737,
+      "neuron_logit": 0.05140199447756292
+    },
+    {
+      "frequency": 36,
+      "embedding": 0.03949398601017353,
+      "unembedding": 0.0022021312219014395,
+      "combined": 0.04176075429374234,
+      "neuron_logit": 0.016945702577094192
+    },
+    {
+      "frequency": 37,
+      "embedding": 0.032882190400757225,
+      "unembedding": 0.003647408571941264,
+      "combined": 0.03388893497944379,
+      "neuron_logit": 0.04731721239589904
+    },
+    {
+      "frequency": 38,
+      "embedding": 0.05999998458688318,
+      "unembedding": 0.009817432168170163,
+      "combined": 0.06527126764256452,
+      "neuron_logit": 0.1656829051662947
+    },
+    {
+      "frequency": 39,
+      "embedding": 0.06710862375375298,
+      "unembedding": 0.00445382110639742,
+      "combined": 0.07353552097173541,
+      "neuron_logit": 0.08135956680543777
+    },
+    {
+      "frequency": 40,
+      "embedding": 0.13254591384249395,
+      "unembedding": 0.004900816678232405,
+      "combined": 0.13011271200856742,
+      "neuron_logit": 0.044209697195516554
+    },
+    {
+      "frequency": 41,
+      "embedding": 0.09337870380920381,
+      "unembedding": 0.005969504764214872,
+      "combined": 0.10043013763404018,
+      "neuron_logit": 0.024894808162734358
+    },
+    {
+      "frequency": 42,
+      "embedding": 0.09528454692896438,
+      "unembedding": 0.0047275408120338565,
+      "combined": 0.09733271099460174,
+      "neuron_logit": 0.03927816518109279
+    },
+    {
+      "frequency": 43,
+      "embedding": 0.08280858657337956,
+      "unembedding": 0.003525985352078541,
+      "combined": 0.0835867669516462,
+      "neuron_logit": 0.022288834110734547
+    },
+    {
+      "frequency": 44,
+      "embedding": 0.0349892165788361,
+      "unembedding": 0.0035329296962320483,
+      "combined": 0.04021877848310318,
+      "neuron_logit": 0.013213268641258779
+    },
+    {
+      "frequency": 45,
+      "embedding": 0.04385308365051882,
+      "unembedding": 0.004393168938432961,
+      "combined": 0.049150710267479115,
+      "neuron_logit": 0.0418335985714791
+    },
+    {
+      "frequency": 46,
+      "embedding": 0.04861743250359375,
+      "unembedding": 0.005123384222086753,
+      "combined": 0.053999389006228776,
+      "neuron_logit": 0.02382426486075253
+    },
+    {
+      "frequency": 47,
+      "embedding": 0.04992464189753015,
+      "unembedding": 0.003582262363365359,
+      "combined": 0.053978927392465785,
+      "neuron_logit": 0.03010805773241084
+    },
+    {
+      "frequency": 48,
+      "embedding": 0.21188092944375855,
+      "unembedding": 0.013770919496096934,
+      "combined": 0.23595401495942284,
+      "neuron_logit": 0.18931681888619742
+    },
+    {
+      "frequency": 49,
+      "embedding": 0.12868521609993733,
+      "unembedding": 0.01247769813966619,
+      "combined": 0.1403418133577522,
+      "neuron_logit": 0.23157354495709653
+    },
+    {
+      "frequency": 50,
+      "embedding": 0.06269180100720204,
+      "unembedding": 0.00350212144952886,
+      "combined": 0.06486187167228231,
+      "neuron_logit": 0.030486534321300295
+    },
+    {
+      "frequency": 51,
+      "embedding": 0.060842922590151505,
+      "unembedding": 0.002408484167440532,
+      "combined": 0.06351863347039964,
+      "neuron_logit": 0.014770392279922991
+    },
+    {
+      "frequency": 52,
+      "embedding": 0.041448952600766295,
+      "unembedding": 0.0036281433491468914,
+      "combined": 0.04630876851789528,
+      "neuron_logit": 0.03259402884106151
+    },
+    {
+      "frequency": 53,
+      "embedding": 0.32057645598644724,
+      "unembedding": 0.008549096425643728,
+      "combined": 0.3353747040068191,
+      "neuron_logit": 0.15386600964132258
+    },
+    {
+      "frequency": 54,
+      "embedding": 0.1003799149448429,
+      "unembedding": 0.004771556251714441,
+      "combined": 0.10513246984380689,
+      "neuron_logit": 0.06960291795418602
+    },
+    {
+      "frequency": 55,
+      "embedding": 0.2765047842601732,
+      "unembedding": 0.01950994456903369,
+      "combined": 0.2990472308650879,
+      "neuron_logit": 0.42887927965188577
+    },
+    {
+      "frequency": 56,
+      "embedding": 33.703416745247,
+      "unembedding": 0.38716016106458273,
+      "combined": 34.428535873398616,
+      "neuron_logit": 22.86151751650415
+    }
+  ],
+  "notes": "Selected from the neuron_logit Fourier power spectrum (threshold_ratio=0.05, max_frequencies=8, ascending, 1..(p-1)//2)."
+}
