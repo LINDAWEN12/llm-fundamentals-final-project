@@ -1,0 +1,54 @@
+{
+  "run_id": "modadd_p31_smoke",
+  "p": 31,
+  "key_frequencies": [
+    1,
+    2,
+    4,
+    7,
+    10,
+    12
+  ],
+  "key_frequencies_file": "results/modadd_p31_smoke/key_frequencies.json",
+  "key_frequencies_source": "file",
+  "split": "results/modadd_p31_smoke/split.npz",
+  "checkpoints_dir": "checkpoints/modadd_p31_smoke",
+  "n_checkpoints": 7,
+  "epochs": [
+    0,
+    500,
+    1000,
+    1500,
+    2000,
+    2500,
+    3000
+  ],
+  "grokking_epoch": null,
+  "definitions": {
+    "restricted": "logits keep input mean + diagonal modes (k,k),(-k,-k) for key frequencies",
+    "excluded": "logits remove those diagonal modes, keep input mean and all other modes",
+    "key_mode_variance_fraction": "||restricted - mean||^2 / ||total - mean||^2 over the full p^2 grid",
+    "grokking_epoch": "first metrics.csv epoch with train_acc>=0.9 and test_acc>=0.9"
+  },
+  "final": {
+    "epoch": 3000,
+    "n_key_frequencies": 6,
+    "key_mode_variance_fraction": 0.6480834779294865,
+    "metrics_train_loss": 0.00017072405898943543,
+    "metrics_test_loss": 1.9954993724822998,
+    "metrics_train_acc": 1.0,
+    "metrics_test_acc": 0.644490659236908,
+    "total_train_loss": 0.00017070445755962282,
+    "total_train_acc": 1.0,
+    "total_test_loss": 1.9954992532730103,
+    "total_test_acc": 0.644490659236908,
+    "restricted_train_loss": 0.0007361254538409412,
+    "restricted_train_acc": 1.0,
+    "restricted_test_loss": 0.0013373491819947958,
+    "restricted_test_acc": 1.0,
+    "excluded_train_loss": 5.661602973937988,
+    "excluded_train_acc": 0.05624999850988388,
+    "excluded_test_loss": 12.056184768676758,
+    "excluded_test_acc": 0.014553014189004898
+  }
+}
