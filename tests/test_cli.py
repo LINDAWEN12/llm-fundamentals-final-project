@@ -85,6 +85,25 @@ def test_run_causal_cli_mock(tmp_path):
         ),
         encoding="utf-8",
     )
+    circuit_path = tmp_path / "circuit_hypotheses.json"
+    circuit_path.write_text(
+        json.dumps(
+            {
+                "run_id": "mock_run",
+                "p": p,
+                "neuron_candidates": [
+                    {"index": 0, "frequency": 1, "evidence": "synthetic"},
+                    {"index": 1, "frequency": 2, "evidence": "synthetic"},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    neuron_frequency_path = tmp_path / "neuron_frequency.csv"
+    lines = ["index,wl_frequency,wl_amplitude"]
+    for index in range(model.config.d_mlp):
+        lines.append(f"{index},{1 if index % 2 == 0 else 2},{1.0 if index < 4 else 0.1}")
+    neuron_frequency_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     output_dir = tmp_path / "causal"
 
     code = run_causal_main(
@@ -97,6 +116,10 @@ def test_run_causal_cli_mock(tmp_path):
             str(split_path),
             "--key-frequencies",
             str(key_path),
+            "--circuit-hypotheses",
+            str(circuit_path),
+            "--neuron-frequency",
+            str(neuron_frequency_path),
             "--output-dir",
             str(output_dir),
             "--model-module",
@@ -124,9 +147,20 @@ def test_run_causal_cli_mock(tmp_path):
     with (output_dir / "ablation.csv").open(encoding="utf-8") as f:
         ablation = list(csv.DictReader(f))
     assert any(row["component"] == "fourier" and row["index"] == "restricted" for row in ablation)
+    group_rows = [row for row in ablation if row["component"] == "mlp_neuron_group"]
+    assert group_rows
+    assert {"top_candidates", "frequency_1", "frequency_2"}.issubset(
+        {row["index"] for row in group_rows}
+    )
     with (output_dir / "controls.csv").open(encoding="utf-8") as f:
         controls = list(csv.DictReader(f))
-    assert {row["control_type"] for row in controls} == {"random_head", "random_neuron"}
+    assert {
+        "random_head",
+        "random_neuron",
+        "random_neuron_group",
+    }.issubset({row["control_type"] for row in controls})
+    summary = json.loads((output_dir / "summary.json").read_text(encoding="utf-8"))
+    assert summary["neuron_groups"]
     with (output_dir / "patching.csv").open(encoding="utf-8") as f:
         patching = list(csv.DictReader(f))
     assert patching

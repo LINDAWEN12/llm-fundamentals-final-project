@@ -163,13 +163,14 @@ def ablation_metrics(
     component: str,
     index: int | Sequence[int] | None = None,
     baseline: dict[str, float] | None = None,
+    label: str | None = None,
 ) -> dict[str, Any]:
     if baseline is None:
         baseline = evaluate(model, x, y)
     ablated = evaluate(model, x, y, interventions=ablation_interventions(component, index))
     return {
         "component": component,
-        "index": _index_label(index),
+        "index": label if label is not None else _index_label(index),
         "baseline": baseline,
         "ablated": ablated,
         "delta_loss": ablated["loss"] - baseline["loss"],
@@ -443,7 +444,8 @@ def activation_patching_metrics(
         "corrupt": corrupt_metrics,
         "patched": patched,
         "effect_loss": corrupt_metrics["loss"] - patched["loss"],
-        "effect_accuracy": corrupt_metrics["accuracy"] - patched["accuracy"],
+        # Accuracy is higher for a recovered run, so its recovery sign is reversed.
+        "effect_accuracy": patched["accuracy"] - corrupt_metrics["accuracy"],
     }
 
 
