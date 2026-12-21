@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
 import pytest
 import torch
@@ -17,6 +18,7 @@ from analysis.patching import (
     evaluate,
     fourier_ablation_metrics,
     head_ablation_table,
+    load_split_indices,
     make_corrupt_pairs,
     neuron_ablation_table,
     positions_to_indices,
@@ -194,3 +196,30 @@ def test_split_tensors_and_ablation_rows(model: ModAddTransformer):
     assert len(result) == 2
     assert result[0]["metric"] == "loss"
     assert result[0]["delta"] == pytest.approx(1.0)
+
+
+_REPO = Path(__file__).resolve().parents[1]
+_REAL_CKPT = _REPO / "checkpoints" / "modadd_p113_seed0" / "step_040000.pt"
+_REAL_SPLIT = _REPO / "results" / "modadd_p113_seed0" / "split.npz"
+
+
+@pytest.mark.skipif(
+    not (_REAL_CKPT.exists() and _REAL_SPLIT.exists()),
+    reason="real A checkpoint/split not available; use tests/contract_mock.py for unit tests",
+)
+def test_real_checkpoint_patching_recovers_clean_accuracy():
+    from src.model import load_model_from_checkpoint
+
+    model, _ = load_model_from_checkpoint(_REAL_CKPT, device="cpu")
+    train_idx, test_idx = load_split_indices(str(_REAL_SPLIT))
+    data = split_tensors(113, train_idx, test_idx)
+    clean_x, clean_y = data["test_x"][:32], data["test_y"][:32]
+    corrupt_x, _ = make_corrupt_pairs(clean_x, clean_y, 113)
+    result = activation_patching_metrics(
+        model, clean_x, clean_y, corrupt_x, component="attn_out", positions="last"
+    )
+    assert result["clean"]["accuracy"] > 0.9
+    assert result["corrupt"]["accuracy"] < 0.5
+    assert result["patched"]["accuracy"] > 0.9
+    assert result["effect_accuracy"] > 0.5
+    assert result["effect_loss"] > 0.0

@@ -79,7 +79,7 @@ python scripts/run_causal.py `
 输出含义：
 
 - ablation 的 `delta = ablated - baseline`。loss 正值表示性能变差，accuracy 负值表示下降；
-- patching 的 `effect = corrupt - patched`。loss / accuracy 正值表示向 clean 恢复；
+- patching 的 loss effect = `corrupt - patched`、accuracy effect = `patched - corrupt`；两者正值都表示向 clean 恢复；
 - `summary.json` 里记录 checkpoint、key frequencies、评估集、随机对照和定义。
 
 ## 4. LLM 迁移命令
