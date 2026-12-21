@@ -1,0 +1,189 @@
+{
+  "run_id": "modadd_p113_df50_seed0",
+  "checkpoint": "checkpoints/modadd_p113_df50_seed0/step_040000.pt",
+  "p": 113,
+  "key_frequencies": [
+    8,
+    16,
+    30,
+    56
+  ],
+  "key_frequencies_file": "results/modadd_p113_df50_seed0/key_frequencies.json",
+  "head_candidates": [
+    {
+      "layer": 0,
+      "head": 0,
+      "rank": 1,
+      "key_frequency_fraction": 0.1368834785264224,
+      "diagonal_fraction": 0.14050315355925105,
+      "key_frequency_rms": 0.07079111339211651,
+      "logit_contribution_rms": 0.1913388794952138,
+      "evidence": "rank 1: key-frequency share of attention logit contribution=0.137 (diagonal share=0.141); key-mode contribution RMS=0.0708; contribution RMS=0.191; top diagonal frequencies=[56, 1, 55]; mean attn from '=' to (a,b,=)=['0.50', '0.50', '0.01']"
+    },
+    {
+      "layer": 0,
+      "head": 1,
+      "rank": 2,
+      "key_frequency_fraction": 0.1373470957624952,
+      "diagonal_fraction": 0.14044761096950328,
+      "key_frequency_rms": 0.06677218019047704,
+      "logit_contribution_rms": 0.18017138473512503,
+      "evidence": "rank 2: key-frequency share of attention logit contribution=0.137 (diagonal share=0.140); key-mode contribution RMS=0.0668; contribution RMS=0.180; top diagonal frequencies=[30, 53, 23]; mean attn from '=' to (a,b,=)=['0.50', '0.50', '0.01']"
+    },
+    {
+      "layer": 0,
+      "head": 3,
+      "rank": 3,
+      "key_frequency_fraction": 0.14286474632685447,
+      "diagonal_fraction": 0.14711763563739913,
+      "key_frequency_rms": 0.06151970723017661,
+      "logit_contribution_rms": 0.1627615146853174,
+      "evidence": "rank 3: key-frequency share of attention logit contribution=0.143 (diagonal share=0.147); key-mode contribution RMS=0.0615; contribution RMS=0.163; top diagonal frequencies=[56, 1, 55]; mean attn from '=' to (a,b,=)=['0.50', '0.49', '0.01']"
+    },
+    {
+      "layer": 0,
+      "head": 2,
+      "rank": 4,
+      "key_frequency_fraction": 0.11158353898194248,
+      "diagonal_fraction": 0.11425847762461334,
+      "key_frequency_rms": 0.049653495553435074,
+      "logit_contribution_rms": 0.1486448140640018,
+      "evidence": "rank 4: key-frequency share of attention logit contribution=0.112 (diagonal share=0.114); key-mode contribution RMS=0.0497; contribution RMS=0.149; top diagonal frequencies=[30, 53, 23]; mean attn from '=' to (a,b,=)=['0.50', '0.49', '0.01']"
+    }
+  ],
+  "neuron_candidates": [
+    {
+      "index": 189,
+      "frequency": 8,
+      "activation_frequency": 8,
+      "wl_amplitude": 2.4125511129351795,
+      "wl_concentration": 0.9284084733973844,
+      "active_fraction": 0.5303469300270081,
+      "evidence": "neuron-logit Fourier freq=8 (amplitude=2.413, concentration=0.93); activation Fourier freq=8 (concentration=0.94, active_fraction=0.53)"
+    },
+    {
+      "index": 440,
+      "frequency": 8,
+      "activation_frequency": 8,
+      "wl_amplitude": 2.023289218753345,
+      "wl_concentration": 0.9501900768252134,
+      "active_fraction": 0.5695825815200806,
+      "evidence": "neuron-logit Fourier freq=8 (amplitude=2.023, concentration=0.95); activation Fourier freq=8 (concentration=0.95, active_fraction=0.57)"
+    },
+    {
+      "index": 459,
+      "frequency": 8,
+      "activation_frequency": 8,
+      "wl_amplitude": 1.940115037995835,
+      "wl_concentration": 0.9288551954451238,
+      "active_fraction": 0.5364554524421692,
+      "evidence": "neuron-logit Fourier freq=8 (amplitude=1.940, concentration=0.93); activation Fourier freq=8 (concentration=0.95, active_fraction=0.54)"
+    },
+    {
+      "index": 311,
+      "frequency": 30,
+      "activation_frequency": 30,
+      "wl_amplitude": 1.8775655724139992,
+      "wl_concentration": 0.9142294066388922,
+      "active_fraction": 0.48923173546791077,
+      "evidence": "neuron-logit Fourier freq=30 (amplitude=1.878, concentration=0.91); activation Fourier freq=30 (concentration=0.98, active_fraction=0.49)"
+    },
+    {
+      "index": 123,
+      "frequency": 8,
+      "activation_frequency": 8,
+      "wl_amplitude": 1.7654670282641605,
+      "wl_concentration": 0.9378505414121512,
+      "active_fraction": 0.5807815790176392,
+      "evidence": "neuron-logit Fourier freq=8 (amplitude=1.765, concentration=0.94); activation Fourier freq=8 (concentration=0.96, active_fraction=0.58)"
+    },
+    {
+      "index": 489,
+      "frequency": 8,
+      "activation_frequency": 8,
+      "wl_amplitude": 1.8742039004250404,
+      "wl_concentration": 0.8073175547852262,
+      "active_fraction": 0.5088887214660645,
+      "evidence": "neuron-logit Fourier freq=8 (amplitude=1.874, concentration=0.81); activation Fourier freq=8 (concentration=0.94, active_fraction=0.51)"
+    },
+    {
+      "index": 391,
+      "frequency": 30,
+      "activation_frequency": 30,
+      "wl_amplitude": 1.6113720539459997,
+      "wl_concentration": 0.8392114220083304,
+      "active_fraction": 0.6642650365829468,
+      "evidence": "neuron-logit Fourier freq=30 (amplitude=1.611, concentration=0.84); activation Fourier freq=30 (concentration=0.97, active_fraction=0.66)"
+    },
+    {
+      "index": 314,
+      "frequency": 56,
+      "activation_frequency": 56,
+      "wl_amplitude": 1.4666462896188603,
+      "wl_concentration": 0.9147904093440778,
+      "active_fraction": 0.5640222430229187,
+      "evidence": "neuron-logit Fourier freq=56 (amplitude=1.467, concentration=0.91); activation Fourier freq=56 (concentration=0.99, active_fraction=0.56)"
+    },
+    {
+      "index": 462,
+      "frequency": 30,
+      "activation_frequency": 30,
+      "wl_amplitude": 1.4669240550111697,
+      "wl_concentration": 0.8868146810449525,
+      "active_fraction": 0.5852454900741577,
+      "evidence": "neuron-logit Fourier freq=30 (amplitude=1.467, concentration=0.89); activation Fourier freq=30 (concentration=0.99, active_fraction=0.59)"
+    },
+    {
+      "index": 80,
+      "frequency": 8,
+      "activation_frequency": 8,
+      "wl_amplitude": 1.5849103644982943,
+      "wl_concentration": 0.804179124164908,
+      "active_fraction": 0.5111598372459412,
+      "evidence": "neuron-logit Fourier freq=8 (amplitude=1.585, concentration=0.80); activation Fourier freq=8 (concentration=0.95, active_fraction=0.51)"
+    },
+    {
+      "index": 242,
+      "frequency": 30,
+      "activation_frequency": 30,
+      "wl_amplitude": 1.3999273204412905,
+      "wl_concentration": 0.8441450664588515,
+      "active_fraction": 0.6171196103096008,
+      "evidence": "neuron-logit Fourier freq=30 (amplitude=1.400, concentration=0.84); activation Fourier freq=30 (concentration=0.97, active_fraction=0.62)"
+    },
+    {
+      "index": 130,
+      "frequency": 30,
+      "activation_frequency": 30,
+      "wl_amplitude": 1.3158989212358838,
+      "wl_concentration": 0.8529454548515961,
+      "active_fraction": 0.5757694244384766,
+      "evidence": "neuron-logit Fourier freq=30 (amplitude=1.316, concentration=0.85); activation Fourier freq=30 (concentration=0.98, active_fraction=0.58)"
+    }
+  ],
+  "summary": {
+    "n_heads": 4,
+    "n_neurons": 512,
+    "n_key_frequency_neurons_wl": 512,
+    "n_key_frequency_neurons_act": 512,
+    "n_neurons_significant_amplitude": 98,
+    "n_neurons_significant_amplitude_in_key_frequencies": 98,
+    "max_wl_amplitude": 2.4125511129351795,
+    "amplitude_significance_cutoff": 0.24125511129351795,
+    "key_frequency_neuron_counts_wl": {
+      "8": 80,
+      "16": 69,
+      "30": 59,
+      "56": 304
+    },
+    "key_frequency_neuron_counts_act": {
+      "8": 75,
+      "16": 73,
+      "30": 56,
+      "56": 308
+    },
+    "activation_wl_frequency_agreement": 0.98046875,
+    "spectrum_gini": 0.9166257904494433
+  },
+  "notes": "Candidate circuit hypothesis from weight-level Fourier analysis (not a causal claim). Head candidates are ranked by the share of their attention logit contribution in key diagonal modes; neuron candidates are ranked by neuron-logit amplitude at key frequencies. C should verify with head/neuron ablation, activation patching and Fourier-space ablation."
+}

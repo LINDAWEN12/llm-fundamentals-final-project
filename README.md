@@ -2,7 +2,7 @@
 
 2026 大模型技术基础课程大作业 · 选题阶段仓库
 
-> 当前状态：A 的训练管线、`P=113` baseline（3 seeds）与因素实验已全部完成并复现 Grokking；C 的因果 / LLM 工具与测试已实现，并已跑通 GPT-2 small 的最小 induction head 迁移；B 的 Fourier/电路分析与基于真实 checkpoint 的模加法因果结果待接入。
+> 当前状态：A 的训练管线、`P=113` baseline（3 seeds）与因素实验已全部完成并复现 Grokking；B 的 Fourier 谱、key frequencies、progress measures、电路假设与全部 run 的图表已完成；C 的因果 / LLM 工具与测试已实现，并已跑通 GPT-2 small 的最小 induction head 迁移；基于真实 checkpoint 的正式模加法因果结果待 C 使用 B 的 `key_frequencies.json` 运行。
 
 ## 组成员与分工
 
@@ -11,10 +11,10 @@
 | 姓名 | 学号 | 负责模块 |
 | --- | --- | --- |
 | 段涵博 | 241250094 | 训练/实验管线、checkpoint、因素实验、集成（A） |
-| 待填写 | 待填写 | Fourier/progress measures、电路定位、可视化（B） |
+| 朱俊亦 | 241250042 | Fourier/progress measures、电路定位、可视化（B） |
 | 待填写 | 待填写 | 消融/patching、因果验证、LLM 迁移（C） |
 
-> 详细任务、交付物与 gate 见 [三人分工与任务清单](docs/三人分工与任务清单.md)；工程、文档与复现由三人共同承担，A 负责最终集成。A 的姓名与学号已填写，B/C 待组内确认后补充。
+> 详细任务、交付物与 gate 见 [三人分工与任务清单](docs/三人分工与任务清单.md)；工程、文档与复现由三人共同承担，A 负责最终集成。A（段涵博 / 241250094）与 B（朱俊亦 / 241250042）的姓名与学号已填写，C 待组内确认后补充。
 
 ## 项目简介
 
@@ -29,6 +29,7 @@
 - [三人分工与任务清单（A/B/C）](docs/三人分工与任务清单.md)（分工草案，待组内确认）
 - [接口契约（A ↔ B ↔ C）](docs/接口契约.md)（v0.1 草案，待 A/B/C 确认）
 - [A 的实现与运行说明](docs/A_实现与运行.md)（训练管线 + baseline + 因素实验）
+- [B 的实现与运行说明](docs/B_实现与运行.md)（Fourier 分析 + progress measures + 电路假设）
 - [C 的实现与运行说明](docs/C_实现与运行.md)（因果验证 + LLM 迁移）
 - [审查意见与待组内确认事项](docs/审查意见与待确认事项.md)（供组内讨论，不是最终实验报告）
 
@@ -52,11 +53,11 @@
 ```text
 configs/        训练配置（P=113 baseline / P=53 wd=5 / P=31 smoke）
 src/            A：model.py（ModAddTransformer / 契约接口）、data.py、train.py
-analysis/       B/C：patching.py（C 因果干预）、induction.py（C LLM induction），B 的 fourier.py 待加
-scripts/        训练、实验矩阵、绘图、汇总、因果与 induction 入口
+analysis/       B：fourier.py（Fourier 谱 / progress measures / 电路假设）；C：patching.py（因果干预）、induction.py（LLM induction）
+scripts/        训练、实验矩阵、绘图、汇总、B 的 Fourier/progress、因果与 induction 入口
 tests/          pytest 接口契约与端到端测试
-results/        小体积可复现结果：metrics.csv / split.npz / 汇总表 / C 的 LLM 结果
-figures/        各 run 的 train/test 曲线图
+results/        小体积可复现结果：metrics.csv / split.npz / B 的 key_frequencies.json 等 / 汇总表 / C 的 LLM 结果
+figures/        各 run 的 train/test 曲线图与 B 的 Fourier / progress / 电路图
 docs/           选题、分工、接口契约、A/C 实现说明、审查记录
 checkpoints/    训练产出 checkpoint（已入 git，供 B/C 加载）
 ```
@@ -82,6 +83,12 @@ python scripts/run_experiments.py --suite all --device cuda
 # A：画曲线与汇总表
 python scripts/plot_metrics.py --run-id modadd_p113_seed0
 python scripts/summarize_runs.py
+
+# B：Fourier / key frequencies / 电路假设（单个 run；默认 read step_040000.pt）
+python scripts/run_fourier.py --checkpoint checkpoints/modadd_p113_seed0/step_040000.pt --run-id modadd_p113_seed0 --device cpu
+
+# B：progress measures（遍历该 run 的 checkpoint 轨迹）
+python scripts/run_progress.py --run-id modadd_p113_seed0 --device cpu
 
 # C：模加法因果实验（需要 A 的 checkpoint + split，B 有 key_frequencies 时自动加 Fourier 行）
 python scripts/run_causal.py --checkpoint checkpoints/modadd_p113_seed0/step_040000.pt --run-id modadd_p113_seed0 --model-module src.model --device cuda
@@ -121,14 +128,15 @@ A 的模型/checkpoint/split 接口与给 B/C 的交接说明见 [A 的实现与
 - [x] A：因素实验与对照（数据比例 0.2/0.5、wd 0.1/5.0、shuffled-label、P=53 wd=5）
 - [x] C：因果消融 / activation patching 工具与测试（`feat/causal-llm`）
 - [x] C：LLM induction 检测 / head 消融工具与测试
-- [ ] C：真实模加法因果结果（等 A 的 checkpoint + B 的 key frequencies；A 的 checkpoint 已就绪）
+- [ ] C：真实模加法因果结果（B 的 `key_frequencies.json` 与 `circuit_hypotheses.json` 已就绪，C 的 `run_causal.py` 已联调可生成 Fourier 行）
 - [x] C：GPT-2 small induction head 最小结果（3 seeds，32×32；见 [results/llm_induction/gpt2/](results/llm_induction/gpt2/)）
 - [ ] C：LLM 迁移扩展（Pythia / 更大样本 / 报告）
-- [ ] B：Fourier / progress measures 工具与电路假设（待接入）
-- [ ] 电路发现与因果验证（真实结果）
+- [x] B：Fourier / progress measures 工具与电路假设（`analysis/fourier.py`、`scripts/run_fourier.py`、`scripts/run_progress.py`、`tests/test_fourier.py`）
+- [x] B：全部 run 的 `key_frequencies.json` / `circuit_hypotheses.json`、progress measures 与 Fourier / progress / 电路图
+- [ ] 电路发现与因果验证（B 的权重层面电路假设已完成，C 的真实因果结果待补）
 - [ ] 最终报告与仓库整理
 
-环境依赖、运行命令与 A 的 baseline / 因素实验已完成；A 的 checkpoint 已通过 C 的 `scripts/run_causal.py` 联调（输出到被忽略的 `results/smoke_causal_p113/`，Fourier 行因缺少 B 的 `key_frequencies.json` 自动跳过）。B 的 Fourier 分析与基于真实 checkpoint 的模加法因果正式结果、最终报告将在后续补充。已知问题与限制见 [docs/A_实现与运行.md](docs/A_实现与运行.md) 第 9 节。
+环境依赖、运行命令与 A 的 baseline / 因素实验已完成；B 的 Fourier 分析、key frequencies、progress measures、电路假设与全部 run 的图表已完成（见下节与 [docs/B_实现与运行.md](docs/B_实现与运行.md)）；A 的 checkpoint 已通过 C 的 `scripts/run_causal.py` 联调，B 的 `key_frequencies.json` 就绪后 C 脚本已能自动生成 Fourier restricted/excluded 行（联调输出到被忽略的 `results/smoke_causal_b_p113/`）。正式的模加法因果结果与最终报告将在后续补充。已知问题与限制见 [docs/A_实现与运行.md](docs/A_实现与运行.md) 第 9 节与 [docs/B_实现与运行.md](docs/B_实现与运行.md) 第 6 节。
 
 ## 当前结果：模加法 Grokking（A，复现与因素实验）
 
@@ -152,7 +160,36 @@ A 的模型/checkpoint/split 接口与给 B/C 的交接说明见 [A 的实现与
 
 **要点**：weight decay 越大 Grokking 越早（wd=5 → 约 700 epoch），wd=0.1 大幅推迟且 40k 内未完全泛化；数据比例 50% 加速（约 800 epoch），20% 在 40k 内未泛化（负结果）；打乱标签模型只能记忆训练集（test acc ≈ 随机）；P=53 需配 `wd=5` 才 Grokking（约 1400 epoch）。
 
-**已知问题与限制**：Grokking 发生步数（约 3.1k–8.3k）早于论文图示的约 10k 且 seed 方差较大；因素实验固定 seed 0（单点估计）；`df20` 为 40k 内未泛化的负结果、`wd=0.1` 未完全收敛；B 的 `key_frequencies.json` 与 `analysis/fourier.py` 尚未提供，因此 C 的 Fourier 因果行暂时跳过；checkpoint 不保存 optimizer 状态（不支持续训）；A 的姓名/学号已填写，B/C 姓名/学号仍为占位。详见 [docs/A_实现与运行.md](docs/A_实现与运行.md) 第 9 节。
+**已知问题与限制**：Grokking 发生步数（约 3.1k–8.3k）早于论文图示的约 10k 且 seed 方差较大；因素实验固定 seed 0（单点估计）；`df20` 为 40k 内未泛化的负结果、`wd=0.1` 未完全收敛；B 的 `key_frequencies.json` 已全部提供，C 的正式模加法因果结果待运行（B 的 key frequency 阈值为启发式、不同 seed 的频率集合不同）；checkpoint 不保存 optimizer 状态（不支持续训）；A 的姓名/学号已填写，B/C 姓名/学号仍为占位。详见 [docs/A_实现与运行.md](docs/A_实现与运行.md) 第 9 节。
+
+## 当前结果：Fourier 分析、progress measures 与电路假设（B）
+
+B 已对全部 10 个 run 完成 Fourier 谱（embedding / unembedding / neuron-logit map `W_L = W_U W_out`）、key frequency 检测、restricted / excluded progress measures、head / neuron 频率结构与候选电路假设。完整方法与结果见 [docs/B_实现与运行.md](docs/B_实现与运行.md)。
+
+**Key frequencies（最终 checkpoint）**：收敛的 baseline / 正结果 run 都是稀疏的 3–4 个主频，不同 seed 学到的频率集合不同；负结果谱平坦（`gini` 明显偏低）：
+
+| run_id | key_frequencies | gini | 备注 |
+| --- | --- | --- | --- |
+| `modadd_p113_seed0` | `[1, 30, 36, 56]` | 0.920 | baseline |
+| `modadd_p113_seed1` | `[44, 54, 56]` | 0.931 | baseline |
+| `modadd_p113_seed2` | `[38, 53, 56]` | 0.922 | baseline |
+| `modadd_p113_df50_seed0` | `[8, 16, 30, 56]` | 0.917 | df=0.5，早 Grokking |
+| `modadd_p113_wd5_seed0` | `[1, 30, 53]` | 0.957 | wd=5，早 Grokking |
+| `modadd_p113_wd0p1_seed0` | `[1, 8, 19, 30, 36, 56]` | 0.808 | wd=0.1，6 频率，40k 未完全收敛 |
+| `modadd_p113_df20_seed0` | 8 频率（触达上限） | 0.313 | 40k 未泛化，谱平坦 |
+| `modadd_p113_shuffled_seed0` | 8 频率（触达上限） | 0.112 | 打乱标签对照，无算法结构 |
+| `modadd_p53_wd5_seed0` | `[1, 9, 15]` | 0.896 | P=53 降级验证 |
+| `modadd_p31_smoke` | `[1, 2, 4, 7, 10, 12]` | 0.684 | smoke，不作主结果 |
+
+**Progress measures**：restricted（只保留 key 对角频率）在 total 泛化前就已经学得更好，excluded（去掉 key 对角频率）准确率始终 ≈ 1/p。以 seed0 为例：epoch 1000 时 restricted test acc 0.315、total 0.063；epoch 3000 时 restricted 0.924、total 0.412；key-mode 方差占比从 0.153 升到 0.98+；最终 restricted test acc 1.000、excluded 0.015。三个 baseline seed 最终 restricted test acc 均为 1.000、excluded 为 0.009–0.015、key-mode 方差占比 0.976–0.989；`wd0.1` 在 40k 时 restricted acc 0.991 > total 0.974（key-mode 占比 0.461），`df20`/`shuffled` 的 restricted acc 仅 0.113/0.009、占比 0.119/0.001。全部数值见各 run 的 `results/{run_id}/progress_measures.csv` 与 `progress_summary.json`。
+
+**电路假设（权重层面，待 C 因果验证）**：所有 head 的 logits 贡献中，绝大多数（≥98%）对角（加法）模式能量集中在 key frequencies 上；注意力从 "=" 到 a、b 接近 0.50/0.50（1 层无 LayerNorm 模型主要以近均匀权重混合 a、b）。MLP 中几乎所有 neuron 的 `W_L` 谱 argmax 落在 key frequencies，但振幅长尾；显著 neuron（振幅 ≥ 10% max）在 seed0/1/2 分别有 185/154/209 个，高振幅 neuron 的 `W_L` 与激活频率一致。候选 head / neuron 列表与证据见各 run 的 `results/{run_id}/circuit_hypotheses.json`。
+
+![seed0 Fourier spectra](figures/modadd_p113_seed0/fourier_spectrum.png)
+![seed0 progress measures](figures/modadd_p113_seed0/progress_measures.png)
+![seed0 circuit hypothesis](figures/modadd_p113_seed0/circuit_diagram.png)
+
+复现命令见 [docs/B_实现与运行.md](docs/B_实现与运行.md)；C 的 `scripts/run_causal.py` 已能自动读取 `results/{run_id}/key_frequencies.json` 并生成 Fourier restricted/excluded 行（已在 `results/smoke_causal_b_p113/` 联调通过）。
 
 ## 当前结果：LLM induction 迁移（初步）
 
@@ -167,7 +204,7 @@ C 分支目前跑通了 GPT-2 small（`gpt2`，revision `607a30d783dfa663caf39e0
 
 ![GPT-2 induction score heatmap](results/llm_induction/gpt2/heatmap.png)
 
-**解释边界**：这是单任务、每个 seed 32 条序列的最小迁移验证，不是完整电路结论。`(5,1)` 和 `(5,5)` 的消融效应较稳定；`(7,10)` 的 attention score 很高但消融后 loss 反而下降；随机 head 的方差也较大。因此报告时需要同时给出随机对照和方差，不能仅凭 attention score 下因果结论。真实模加法因果结果仍待 A 的 checkpoint 与 B 的 key frequencies 接入。
+**解释边界**：这是单任务、每个 seed 32 条序列的最小迁移验证，不是完整电路结论。`(5,1)` 和 `(5,5)` 的消融效应较稳定；`(7,10)` 的 attention score 很高但消融后 loss 反而下降；随机 head 的方差也较大。因此报告时需要同时给出随机对照和方差，不能仅凭 attention score 下因果结论。真实模加法因果结果待 C 用 B 已提供的 key frequencies 运行。
 
 ## 参考资料
 
