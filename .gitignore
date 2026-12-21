@@ -7,7 +7,13 @@ __pycache__/
 .venv/
 venv/
 
-# Model caches (checkpoints/ are tracked so B and C can load trained models)
+# Trained checkpoints: only the final checkpoint per run is tracked (so B/C can load
+# trained models); intermediate steps stay local and are never committed
+checkpoints/**/*.pt
+!checkpoints/*/step_040000.pt
+!checkpoints/modadd_p31_smoke/step_003000.pt
+
+# Model caches
 *.pth
 *.ckpt
 *.safetensors

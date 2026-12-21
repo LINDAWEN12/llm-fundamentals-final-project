@@ -59,7 +59,7 @@ tests/          pytest 接口契约与端到端测试
 results/        小体积可复现结果：metrics.csv / split.npz / B 的 key_frequencies.json 等 / 汇总表 / C 的 LLM 结果
 figures/        各 run 的 train/test 曲线图与 B 的 Fourier / progress / 电路图
 docs/           选题、分工、接口契约、A/C 实现说明、审查记录
-checkpoints/    训练产出 checkpoint（已入 git，供 B/C 加载）
+checkpoints/    训练产出 checkpoint（仓库仅跟踪每个 run 的最终 step，供 B/C 加载；中间 step 本地保留、不入 git）
 ```
 
 ## 环境依赖
@@ -140,7 +140,7 @@ A 的模型/checkpoint/split 接口与给 B/C 的交接说明见 [A 的实现与
 
 ## 当前结果：模加法 Grokking（A，复现与因素实验）
 
-主配置 `P=113`、`d_model=128`、4 heads、MLP 512、30% 训练数据、full-batch AdamW（`lr=1e-3`、`wd=1`、40k epoch），3 个 seed 全部复现 Grokking（先记忆后泛化，约 100–300 epoch train acc 到 1.0，test acc 在约 3k–8k epoch 骤升到 1.0）。每个 run 保存 `results/{run_id}/metrics.csv`、`split.npz` 与每 1k epoch 的 checkpoint（已入 git，位于 `checkpoints/{run_id}/`）。
+主配置 `P=113`、`d_model=128`、4 heads、MLP 512、30% 训练数据、full-batch AdamW（`lr=1e-3`、`wd=1`、40k epoch），3 个 seed 全部复现 Grokking（先记忆后泛化，约 100–300 epoch train acc 到 1.0，test acc 在约 3k–8k epoch 骤升到 1.0）。每个 run 保存 `results/{run_id}/metrics.csv`、`split.npz` 与每 1k epoch 的 checkpoint（位于 `checkpoints/{run_id}/`；仓库仅跟踪每个 run 的最终 `step_040000.pt`，中间 step 不入 git，重新训练可生成）。
 
 | 实验 | run_id | 数据比例 | wd | seed | 最终 test acc | Grokking epoch |
 | --- | --- | --- | --- | --- | --- | --- |

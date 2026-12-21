@@ -128,7 +128,7 @@ results/experiment_summary.md, results/experiment_summary.csv
 figures/{run_id}/metrics.png
 ```
 
-checkpoint 已入 git：`checkpoints/{run_id}/step_000000.pt` 到 `step_040000.pt`（每 1,000 epoch 一个，含最终 step；smoke 为 `step_000000.pt` 到 `step_003000.pt`）。
+仓库仅跟踪每个 run 的最终 checkpoint：`checkpoints/{run_id}/step_040000.pt`（smoke 为 `step_003000.pt`）。每 1,000 epoch 保存的中间 step（`step_000000.pt` 到 `step_039000.pt`）仅本地保留、不入 git（被 `.gitignore` 排除），重新训练即可生成。
 
 ## 7. 给 B / C 的交接说明
 
