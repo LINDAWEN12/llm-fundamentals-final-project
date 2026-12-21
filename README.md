@@ -2,7 +2,7 @@
 
 2026 大模型技术基础课程大作业 · 选题阶段仓库
 
-> 当前状态：A 的训练管线、`P=113` baseline（3 seeds）与因素实验已全部完成并复现 Grokking；B 的 Fourier 谱、key frequencies、progress measures、电路假设与全部 run 的图表已完成；C 的因果 / LLM 工具与测试已实现，并已跑通 GPT-2 small 的最小 induction head 迁移；基于真实 checkpoint 的正式模加法因果结果待 C 使用 B 的 `key_frequencies.json` 运行。
+> 当前状态：A 的训练管线、`P=113` baseline（3 seeds）与因素实验已全部完成并复现 Grokking；B 的 Fourier 谱、key frequencies、progress measures、电路假设与全部 run 的图表已完成；C 已在 10 个 run 上完成真实模加法因果验证（Fourier 消融、head/neuron/group 消融、activation patching 与对照），并已跑通 GPT-2 small 的 3-seed induction head 迁移；最终报告与仓库整理待完成。
 
 ## 组成员与分工
 
@@ -128,15 +128,15 @@ A 的模型/checkpoint/split 接口与给 B/C 的交接说明见 [A 的实现与
 - [x] A：因素实验与对照（数据比例 0.2/0.5、wd 0.1/5.0、shuffled-label、P=53 wd=5）
 - [x] C：因果消融 / activation patching 工具与测试（`feat/causal-llm`）
 - [x] C：LLM induction 检测 / head 消融工具与测试
-- [ ] C：真实模加法因果结果（B 的 `key_frequencies.json` 与 `circuit_hypotheses.json` 已就绪，C 的 `run_causal.py` 已联调可生成 Fourier 行）
+- [x] C：真实模加法因果结果（10 个 run；见 [results/causal_summary.md](results/causal_summary.md)）
 - [x] C：GPT-2 small induction head 最小结果（3 seeds，32×32；见 [results/llm_induction/gpt2/](results/llm_induction/gpt2/)）
 - [ ] C：LLM 迁移扩展（Pythia / 更大样本 / 报告）
 - [x] B：Fourier / progress measures 工具与电路假设（`analysis/fourier.py`、`scripts/run_fourier.py`、`scripts/run_progress.py`、`tests/test_fourier.py`）
 - [x] B：全部 run 的 `key_frequencies.json` / `circuit_hypotheses.json`、progress measures 与 Fourier / progress / 电路图
-- [ ] 电路发现与因果验证（B 的权重层面电路假设已完成，C 的真实因果结果待补）
+- [x] 电路发现与因果验证（B 的权重层面假设 + C 的真实消融/patching 结果）
 - [ ] 最终报告与仓库整理
 
-环境依赖、运行命令与 A 的 baseline / 因素实验已完成；B 的 Fourier 分析、key frequencies、progress measures、电路假设与全部 run 的图表已完成（见下节与 [docs/B_实现与运行.md](docs/B_实现与运行.md)）；A 的 checkpoint 已通过 C 的 `scripts/run_causal.py` 联调，B 的 `key_frequencies.json` 就绪后 C 脚本已能自动生成 Fourier restricted/excluded 行（联调输出到被忽略的 `results/smoke_causal_b_p113/`）。正式的模加法因果结果与最终报告将在后续补充。已知问题与限制见 [docs/A_实现与运行.md](docs/A_实现与运行.md) 第 9 节与 [docs/B_实现与运行.md](docs/B_实现与运行.md) 第 6 节。
+环境依赖、运行命令与 A 的 baseline / 因素实验已完成；B 的 Fourier 分析、key frequencies、progress measures、电路假设与全部 run 的图表已完成（见下节与 [docs/B_实现与运行.md](docs/B_实现与运行.md)）；C 已在 10 个 run 上完成真实模加法因果验证并汇总到 [results/causal_summary.md](results/causal_summary.md)。最终报告与仓库整理待完成。已知问题与限制见 [docs/A_实现与运行.md](docs/A_实现与运行.md) 第 9 节与 [docs/B_实现与运行.md](docs/B_实现与运行.md) 第 6 节。
 
 ## 当前结果：模加法 Grokking（A，复现与因素实验）
 
@@ -189,7 +189,34 @@ B 已对全部 10 个 run 完成 Fourier 谱（embedding / unembedding / neuron-
 ![seed0 progress measures](figures/modadd_p113_seed0/progress_measures.png)
 ![seed0 circuit hypothesis](figures/modadd_p113_seed0/circuit_diagram.png)
 
-复现命令见 [docs/B_实现与运行.md](docs/B_实现与运行.md)；C 的 `scripts/run_causal.py` 已能自动读取 `results/{run_id}/key_frequencies.json` 并生成 Fourier restricted/excluded 行（已在 `results/smoke_causal_b_p113/` 联调通过）。
+复现命令见 [docs/B_实现与运行.md](docs/B_实现与运行.md)；C 的 `scripts/run_causal.py` 已读取全部 run 的 `key_frequencies.json` / `circuit_hypotheses.json`，真实因果结果见下一节。
+
+## 当前结果：模加法因果验证（C）
+
+C 使用 A 的 10 个最终 checkpoint、B 的 `key_frequencies.json` / `circuit_hypotheses.json` / `neuron_frequency.csv`，在 CPU 上运行 `scripts/run_causal.py`。每个 run 的详细输出在 `results/{run_id}/causal/`，10-run 汇总见 [results/causal_summary.md](results/causal_summary.md) 与 [results/causal_summary.csv](results/causal_summary.csv)。
+
+| run | test acc | Fourier restricted acc | Fourier excluded acc | attention loss Δ | MLP loss Δ | significant neuron-group loss Δ | patch attn_out last acc effect |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `modadd_p113_seed0` | 1.0000 | 1.0000 | 0.0148 | 25.62 | 4.72 | 4.70 | 1.000 |
+| `modadd_p113_seed1` | 1.0000 | 1.0000 | 0.0088 | 4.82 | 4.67 | 4.29 | 1.000 |
+| `modadd_p113_seed2` | 1.0000 | 1.0000 | 0.0096 | 8.49 | 4.66 | 3.56 | 1.000 |
+| `modadd_p113_df50_seed0` | 1.0000 | 1.0000 | 0.0092 | 4.83 | 4.59 | 6.63 | 1.000 |
+| `modadd_p113_df20_seed0` | 0.0135 | 0.1133 | 0.0034 | −26.85 | −25.26 | −20.71 | −0.004 |
+| `modadd_p113_wd0p1_seed0` | 0.9737 | 0.9909 | 0.0078 | 4.72 | 5.67 | 9.48 | 0.984 |
+| `modadd_p113_wd5_seed0` | 1.0000 | 1.0000 | 0.0054 | 5.64 | 4.67 | 3.71 | 1.000 |
+| `modadd_p113_shuffled_seed0` | 0.0102 | 0.0086 | 0.0098 | −27.41 | −21.50 | −21.32 | −0.012 |
+| `modadd_p53_wd5_seed0` | 1.0000 | 1.0000 | 0.0259 | 27.38 | 3.32 | 3.32 | 1.000 |
+| `modadd_p31_smoke` | 0.6445 | 1.0000 | 0.0146 | 2.59 | 1.72 | 3.79 | 0.629 |
+
+**要点**：
+
+- **Fourier 因果性**：收敛 run（baseline 3 seeds、df50、wd5、p53）只保留 key frequencies 的 restricted logits 就达到 test acc 1.000；去掉 key frequencies 的 excluded 准确率降到约 `1/p`。df20 与 shuffled 的 restricted 也只有 `0.113 / 0.009`，说明它们没有学出 key-frequency 算法。
+- **组件消融**：baseline 3 seeds 的 4 个 head 单独消融都会使 loss 上升；全部 attention / MLP 消融显著损害性能。显著 neuron 组（`wl_amplitude ≥ 10% max`，185/154/209 个）消融后 loss 增加 `4.70 / 4.29 / 3.56`，matched-size random neuron group 对照为 `0.00 / 0.00 / 0.00`；单个 neuron 效应很小（最大约 `0.004`），说明存在冗余/成组效应。
+- **Activation patching**：在 baseline 上，把 corrupt 输入的 `attn_out` 或 `mlp_act` 在 `=` 位置替换回 clean 激活后，accuracy 从 `0` 恢复到 `1.000`。`h0 all` 也能恢复，但那是直接恢复输入 embedding 的平凡操作，不作为电路证据。
+- **因素对比**：df50 / wd5 的 key-frequency 电路强；wd0.1 处于中间（restricted `0.991` > total `0.974`，component/group 消融均有明显影响）；df20 与 shuffled 没有 key-frequency 结构；p31 smoke 的 restricted 为 `1.0` 但 total 仅 `0.6445`，只作代码路径验证。
+- **注意**：失败 run 的组件消融 loss Δ 为负，是因为 baseline loss 本身已经很大，不能解释为“消融有益”。B 的权重层面 head 排序与 C 的消融排序不完全一致（如 seed0：B `[3,1,2,0]` vs C `[3,2,0,1]`），因此以消融/patching 为准，B 的排序作为假设。
+
+结果文件：[results/causal_summary.md](results/causal_summary.md)（完整 10-run 表）、[results/causal_summary.csv](results/causal_summary.csv)；汇总脚本：[scripts/summarize_causal.py](scripts/summarize_causal.py)；运行说明见 [docs/C_实现与运行.md](docs/C_实现与运行.md)。
 
 ## 当前结果：LLM induction 迁移（初步）
 
@@ -204,7 +231,7 @@ C 分支目前跑通了 GPT-2 small（`gpt2`，revision `607a30d783dfa663caf39e0
 
 ![GPT-2 induction score heatmap](results/llm_induction/gpt2/heatmap.png)
 
-**解释边界**：这是单任务、每个 seed 32 条序列的最小迁移验证，不是完整电路结论。`(5,1)` 和 `(5,5)` 的消融效应较稳定；`(7,10)` 的 attention score 很高但消融后 loss 反而下降；随机 head 的方差也较大。因此报告时需要同时给出随机对照和方差，不能仅凭 attention score 下因果结论。真实模加法因果结果待 C 用 B 已提供的 key frequencies 运行。
+**解释边界**：这是单任务、每个 seed 32 条序列的最小迁移验证，不是完整电路结论。`(5,1)` 和 `(5,5)` 的消融效应较稳定；`(7,10)` 的 attention score 很高但消融后 loss 反而下降；随机 head 的方差也较大。因此报告时需要同时给出随机对照和方差，不能仅凭 attention score 下因果结论。真实模加法因果结果见上一节。
 
 ## 参考资料
 

@@ -10,7 +10,7 @@
 
 代码：[analysis/patching.py](../analysis/patching.py)
 
-- 组件消融：全部 head、全部 MLP neuron、attention 整体、MLP 整体；
+- 组件消融：全部 head、全部 MLP neuron、attention 整体、MLP 整体；B 的 neuron group（top candidates / frequency groups / significant amplitude group）与 matched-size random group 对照；
 - head 消融在 `head_outputs`（输出投影前）按 head 置零，避免把投影后的混合维度误当成 head；
 - neuron 消融在 `mlp_act`（ReLU 后）按 neuron 置零；
 - activation patching：clean / corrupt 输入，在 `h0`、`attn_out`、`h_attn`、`mlp_act`、`mlp_out`、`h_final` 以及单个 head 的 `head_outputs` 上替换激活；
@@ -70,6 +70,9 @@ python scripts/run_causal.py `
 
 - `--split`：默认 `results/{run_id}/split.npz`；
 - `--key-frequencies`：默认 `results/{run_id}/key_frequencies.json`；
+- `--circuit-hypotheses`：默认 `results/{run_id}/circuit_hypotheses.json`；
+- `--neuron-frequency`：默认 `results/{run_id}/neuron_frequency.csv`；
+- `--skip-group-ablation`：跳过 B 的 neuron group 消融；
 - `--output-dir`：默认 `results/{run_id}/causal`；
 - `--max-eval-samples`：评估子集，调试时用；
 - `--max-patching-samples`：activation patching 的样本数；
@@ -80,7 +83,18 @@ python scripts/run_causal.py `
 
 - ablation 的 `delta = ablated - baseline`。loss 正值表示性能变差，accuracy 负值表示下降；
 - patching 的 loss effect = `corrupt - patched`、accuracy effect = `patched - corrupt`；两者正值都表示向 clean 恢复；
-- `summary.json` 里记录 checkpoint、key frequencies、评估集、随机对照和定义。
+- `summary.json` 里记录 checkpoint、key frequencies、评估集、随机对照、neuron group 和定义。
+
+### 3.1 真实运行结果（10 个 run）
+
+- 已完成 A 的 10 个 run（3 个 baseline seed、df20/df50、wd0.1/wd5、shuffled、p53、p31 smoke）的真实因果运行；每个 run 的结果在 `results/{run_id}/causal/`。
+- 汇总表：[results/causal_summary.md](../results/causal_summary.md) 与 [results/causal_summary.csv](../results/causal_summary.csv)；重新生成汇总：`python scripts/summarize_causal.py`。
+- **Fourier**：baseline 3 seeds / df50 / wd5 / p53 的 restricted test acc 都是 `1.000`，excluded 降到 `0.005–0.026`（≈1/p）；df20 与 shuffled 的 restricted 只有 `0.113 / 0.009`。这说明保留 key frequencies 足以恢复泛化、去掉它们则回到随机水平。
+- **组件消融**：baseline 3 seeds 的 4 个 head 单独消融都会提高 loss；全部 attention / MLP 消融显著损害性能。显著 neuron 组（`wl_amplitude ≥ 10% max`，185/154/209 个）消融后 loss 增加 `4.70 / 4.29 / 3.56`，而 matched-size random neuron group 对照分别为 `0.00 / 0.00 / 0.00`；单个 neuron 效应很小（最大约 `0.004`），说明存在冗余/成组效应。
+- **Activation patching**：在 baseline 上，把 corrupt 输入的 `attn_out` 或 `mlp_act` 在 `=` 位置替换回 clean 激活后，accuracy 从 `0` 恢复到 `1.000`（baseline 3 seeds 均如此）。`h0 all` 也能恢复，但那是直接恢复输入 embedding 的平凡操作，不作为电路证据。
+- **因素对比**：df50/wd5 的 key 频率电路强；wd0.1 处于中间（restricted `0.991` > total `0.974`，component/group 消融均有明显影响）；df20 与 shuffled 没有 key 频率结构；p31 smoke 的 restricted `1.0` 但 total `0.6445`，只作代码路径验证。失败 run 的组件消融 loss Δ 为负，因为 baseline loss 本身已经很大，不能解释为“消融有益”。
+- **head 排序**：B 的权重层面 head 排序与 C 的消融排序不完全一致（例如 seed0 B 的候选顺序是 `[3,1,2,0]`，C 的 loss 增量排序是 `[3,2,0,1]`）；因此报告以消融/patching 为准，B 的排序作为假设。
+- 当前测试：`python -m pytest -q` 为 `57 passed`（含真实 checkpoint 的 patching 符号测试、group ablation 和 causal summary 测试）。
 
 ## 4. LLM 迁移命令
 
@@ -134,9 +148,9 @@ python scripts/aggregate_induction.py `
 
 ## 5. 当前依赖与边界
 
-- 真实模加法因果验证需要 A 的 `src/model.py`、checkpoint 与 `split.npz`；C 已用 `tests/contract_mock.py` 完成契约级联调。
-- 真实 Fourier 消融需要 B 的 `key_frequencies.json`；缺少时脚本仍会运行 head / neuron / component / patching，并跳过 Fourier 行。
+- 真实模加法因果验证已完成（10 个 run）；A 的 `src/model.py`、checkpoint、`split.npz` 与 B 的 `key_frequencies.json` / `circuit_hypotheses.json` / `neuron_frequency.csv` 已接入。
+- 真实 Fourier 消融使用 B 的 `key_frequencies.json`；缺少时脚本仍会运行 head / neuron / component / patching，并跳过 Fourier 行。
 - 真实 GPT-2 small 最小结果已跑通（见 4.1）；模型通过 `HF_ENDPOINT=https://hf-mirror.com` 下载并固定到上面的 revision。`tiny-gpt2` 结果只能作为代码测试。
 - 已下载模型的环境可设 `HF_HUB_OFFLINE=1` 复现；未下载模型的环境需要网络或镜像。
 - 本版本不包含完整的 path patching；1 层模型以 activation patching 和组件消融为主，LLM 分支的 path patching 作为后续扩展。
-- shuffled-label 对照需要 A 训练一个打乱标签的 checkpoint；当前脚本的随机 head / neuron 对照已可直接用。
+- shuffled-label 对照 checkpoint 已由 A 提供并在 `results/modadd_p113_shuffled_seed0/causal/` 中完成；随机 head / neuron 与 matched-size random neuron group 对照均已运行。
